@@ -25,3 +25,21 @@ const fsU = FW.fields.map(f => avg(FW.q.filter(q => q.f === f.id).map(q => q.u))
 console.log(`Version ${FW.version}, Stand ${FW.stand}: ${FW.q.length} Fragen in ${FW.fields.length} Feldern, Index ${avg(fsU).toFixed(1)}`);
 if (err.length) { console.error(err.join('\n')); process.exit(1); }
 console.log('OK');
+
+// Zusätzliche Listen: Zukunftstechnologien, Beispiele, Blindspots, eigene Funde
+const err2 = [];
+const https = u => /^https:\/\/[^\s"'<>]+$/.test(u || '');
+for (const [name, L] of [['zt', FW.zt], ['spin', FW.spin], ['blind', FW.blind]]) {
+  for (const x of L || []) {
+    if (!x.t) err2.push(name + ': Titel fehlt');
+    for (const [l, u] of x.q || []) if (!l || !https(u)) err2.push(name + ' „' + x.t + '“: Quelle ohne https-URL');
+  }
+}
+const ids = new Set(FW.q.map(q => q.id));
+for (const e of FW.eigen || []) {
+  if (!Array.isArray(e) || e.length < 5) { err2.push('eigen: Eintrag braucht [Datum, Frage-id, versucht, Ergebnis, Art]'); continue; }
+  if (!/^\d{4}-\d{2}(-\d{2})?$/.test(e[0])) err2.push('eigen: Datum ' + e[0]);
+  if (!ids.has(e[1])) err2.push('eigen: unbekannte Frage ' + e[1]);
+  if (!['teil', 'luecke', 'nichts'].includes(e[4])) err2.push('eigen: Art ' + e[4]);
+}
+if (err2.length) { console.error(err2.join('\n')); process.exit(1); }

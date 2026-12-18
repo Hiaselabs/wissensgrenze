@@ -12,7 +12,7 @@ Jede Frage hat:
 - Theorien mit Einschätzung, Schritte zur Lösung, neueste Forschung und Quellen
 - eine **Simulationsidee**, was man bauen könnte, um die Frage besser zu verstehen
 
-Die Ansicht **Angreifen** sortiert die Fragen danach, ob die nächste Hürde Rechenarbeit oder ein Experiment ist, nennt die Einrichtungen aus den Quellen und schätzt, was ein Rechenangriff heute, vor einem Jahr und in einem Jahr kostet (Preisverfall nach Epoch AI, rund Faktor 13 pro Jahr). Der Untertab **Zukunftstechnologien** sammelt acht Techniken, die den Weg von GPS vor sich haben könnten, mit den offenen Fragen dahinter.
+Die Ansicht **Angreifen** sortiert die Fragen danach, ob die nächste Hürde Rechenarbeit oder ein Experiment ist, nennt die Einrichtungen aus den Quellen und schätzt, was ein Rechenangriff heute, vor einem Jahr und in einem Jahr kostet (Preisverfall nach Epoch AI, rund Faktor 13 pro Jahr). Der Untertab **Zukunftstechnologien** zeigt an vier Beispielen, wie Schlüsseltechniken bisher entstanden sind (GPS, CMOS-Sensor, Akkuwerkzeug, Kunstdünger), sammelt acht Techniken, die den Weg von GPS vor sich haben könnten, und vier **Blindspots**: Dinge, die uns fehlen, ohne dass wir es merken. Unter **Eigene Funde** trägt die tägliche Aktualisierung ein, was sie bei angreifbaren Fragen selbst herausgefunden hat.
 
 Dazu kommen ein **Neu-Tab** mit allem aus dem letzten Update (gekennzeichnet als *Fachjournal*, *Vorab* oder *Meldung*), drei spielbare **Simulationen** (Turing-Muster, Tröpfchenbildung wie in Zellen, Collatz-Folgen) und der eingebundene **Rätsel-Atlas** mit ungelösten Fällen aus Archäologie und Geologie.
 

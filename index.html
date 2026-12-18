@@ -354,6 +354,18 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
 .gl a{display:block;padding:14px 16px;border-radius:14px;background:var(--b1);border:1px solid #1c2650;color:var(--ink);text-decoration:none}
 .gl a:hover{border-color:var(--l2)}
 .gl b{display:block;font-size:16px;line-height:1.25}.gl a>span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.sp4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.sp4>div{background:var(--b1);border:1px solid #1c2650;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.sp4 b{font:600 18px/1.2 "Inter Tight",Inter,sans-serif}.sp4 small{font-size:13px;color:var(--mute)}
+.sp4 p{margin:0;font-size:14px;color:#c5cfee}.sp4 .src{margin:4px 0 0;padding-left:16px;font-size:12px}
+.zc.bl{border-color:rgba(255,174,92,.35)}
+.zc .why{background:rgba(255,174,92,.08);border-radius:10px;padding:10px 12px;font-size:14px;color:#ffd9b0}
+.eg{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.eg li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 16px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.eg time{font-weight:600;font-size:14px;color:var(--mute)}.eg b{display:block}.eg p{margin:4px 0 0;font-size:15px;color:#c5cfee}
+.empty{margin-top:14px;padding:16px;border:1px dashed var(--l2);border-radius:14px;color:var(--mute);font-size:15px;max-width:62em}
+@media(max-width:980px){.sp4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sp4{grid-template-columns:minmax(0,1fr)}.eg li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.agk{grid-template-columns:repeat(2,minmax(0,1fr))}.agl a{grid-template-columns:minmax(0,1fr) 4.6em}.agl .co{grid-column:1/-1}}
 @media(max-width:700px){
  .ktab thead{display:none}
@@ -384,14 +396,21 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
     <h2>Schon erledigt</h2>
     <p class="sub">Fragen, die als gelöst gelten oder bei denen eine Lösung vorliegt und gerade geprüft wird.</p>
     <div class="gl" id="ag-done"></div>
+    <h2>Eigene Funde</h2>
+    <p class="sub">Bei jedem täglichen Update nimmt sich Claude zwei bis drei Fragen aus der Liste oben vor und schaut selbst nach: Ist der offene Schritt inzwischen erledigt? Gibt es Vorarbeiten, die noch niemand zusammengeführt hat? Hier steht, was dabei herauskam, auch wenn es nichts war.</p>
+    <div id="ag-eigen"></div>
   </div>
 
   <div id="ag-zukunft" hidden>
+    <h2>So lief es bisher</h2>
+    <p class="sub">Schlüsseltechniken entstehen oft für ein Ziel, das mit dem Alltag nichts zu tun hat, und machen danach alle reicher. Wie ein Traktor: Er nimmt niemandem das Essen weg, er ernährt mehr Menschen.</p>
+    <div class="sp4" id="sp-list"></div>
     <h2>Acht Techniken, die das nächste GPS sein könnten</h2>
     <p class="sub">GPS wurde für die Raumfahrt und das Militär entwickelt und steckt heute in jedem Handy, jedem Mähdrescher und jedem Stromnetz. Hier stehen Techniken, die diesen Weg vor sich haben könnten: was sie brächten, woran es hakt und welche offenen Fragen der Wissensgrenze dahinterstehen.</p>
     <div class="zg" id="zt-list"></div>
-    <h2>Blindspots</h2>
-    <p class="sub">Die ehrliche Lücke: Das Nützlichste ist oft das, woran gerade niemand denkt. GPS stand vor 1970 auf keiner Wunschliste, weil niemand wusste, dass man es vermissen würde. Die Liste oben ist deshalb nur das Sichtbare. Wer eine Technik vermisst, kann sie beim nächsten Update ergänzen lassen.</p>
+    <h2>Blindspots: was uns fehlt, ohne dass wir es merken</h2>
+    <p class="sub">GPS stand vor 1970 auf keiner Wunschliste, weil niemand wusste, dass man es vermissen würde. Diese Kandidaten haben dasselbe Muster: Der Ernstfall ist selten oder unsichtbar, deshalb fragt kaum jemand danach. Wer eine weitere Lücke sieht, kann sie beim nächsten Update ergänzen lassen.</p>
+    <div class="zg" id="bl-list"></div>
   </div>
 </section>
 </main>
@@ -552,7 +571,10 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
         <p>Unter „Zuletzt dabei“ stehen die Einrichtungen aus den Quellen der Frage. Das ist keine vollständige Liste aller Gruppen, die daran arbeiten.</p>
       </section>
       <section><h2>Zukunftstechnologien</h2>
-        <p>Der Untertab sammelt Techniken, die den Weg von GPS vor sich haben könnten: aus der Forschung in den Alltag. Je Technik stehen der Stand, was sie brächte, woran es hakt und welche offenen Fragen dieser Seite dahinterstehen. Der Abschnitt „Blindspots“ sagt offen, dass die wichtigsten Kandidaten gerade die sind, die noch niemand auf der Liste hat.</p>
+        <p>Der Untertab sammelt Techniken, die den Weg von GPS vor sich haben könnten: aus der Forschung in den Alltag. Je Technik stehen der Stand, was sie brächte, woran es hakt und welche offenen Fragen dieser Seite dahinterstehen. Davor stehen vier Beispiele, wie Schlüsseltechniken bisher entstanden sind. Der Abschnitt „Blindspots“ sammelt Kandidaten nach einem Muster: Der Ernstfall ist selten oder unsichtbar, deshalb fragt kaum jemand danach. Die Liste ist bewusst unvollständig.</p>
+      </section>
+      <section><h2>Eigene Funde</h2>
+        <p>Die tägliche Aktualisierung sammelt nicht nur Nachrichten. Bei zwei bis drei angreifbaren Fragen prüft sie selbst, ob der offene Schritt erledigt ist oder ob verstreute Vorarbeiten zusammenpassen. Jeder Versuch steht im Bereich „Eigene Funde“, mit Ergebnis: Teilantwort, Lücke gefunden oder nichts Neues. Das ist Recherche mit KI, keine begutachtete Forschung.</p>
       </section>
       <section><h2>Grenzen</h2>
         <p>Alle Werte sind Einschätzungen aus den verlinkten Quellen, keine Messung. Der Verlauf ist eine nachträgliche Schätzung. Bei den 2026 beanspruchten Beweisen ist der Stand vorläufig. Wo eine Quelle fehlt, ist die Aussage Lehrbuchwissen.</p>
@@ -924,16 +946,25 @@ function angreifen(){
  $("#ag-kosten").innerHTML=Object.entries(KK).map(([k,v])=>`<tr><td>${kt(k)}<br><span class="mute" style="font-size:13px">${v.d}</span></td><td class="n" data-l="vor einem Jahr">${span(k,FACTOR)}</td><td class="n" data-l="heute"><b>${span(k,1)}</b></td><td class="n" data-l="in einem Jahr">${span(k,1/FACTOR)}</td><td class="n" data-l="Fragen dieser Art">${QS.filter(q=>q.kk===k).length}</td></tr>`).join("");
  $("#ag-done").innerHTML=DONE.map(q=>`<a href="#q-${q.id}"><b>${q.t}</b><span>${FI[q.f].t} · ${sb(q.s)} · Verständnis ${q.u}</span></a>`).join("");
 }
-function zukunft(){
- $("#zt-list").innerHTML=ZT.map(z=>`<article class="zc">
-  <div class="zh"><span class="zs z${z.st}"><i></i>${ZS[z.st]}</span><span>breiter Einsatz: ${z.j}</span></div>
+function eigen(){
+ const E=FW.eigen||[];const AR={teil:"Teilantwort",luecke:"Lücke gefunden",nichts:"nichts Neues"};
+ $("#ag-eigen").innerHTML=E.length?`<ul class="eg">${E.map(([d,id,v,e,a])=>{const q=QS.find(x=>x.id===id);return `<li><time>${fd(d)}</time><div><b>${q?`<a href="#q-${q.id}">${q.t}</a>`:id} · <span class="pb">${AR[a]||a}</span></b><p>Versucht: ${v}</p><p>Ergebnis: ${e}</p></div></li>`;}).join("")}</ul>`
+  :`<p class="empty">Noch keine eigenen Funde. Der erste Versuch kommt mit dem nächsten täglichen Update. Auch Fehlversuche werden hier eingetragen, damit sichtbar bleibt, was schon probiert wurde.</p>`;
+}
+const zCard=(z,bl)=>`<article class="zc${bl?" bl":""}">
+  ${bl?"":`<div class="zh"><span class="zs z${z.st}"><i></i>${ZS[z.st]}</span><span>breiter Einsatz: ${z.j}</span></div>`}
   <h3>${z.t}</h3><p>${z.k}</p>
+  ${bl?`<div class="why"><b>Warum wir es noch nicht vermissen:</b> ${z.b}</div>`:""}
   <h4>Was es brächte</h4><p>${z.w}</p>
-  <h4>Woran es hakt</h4><p>${z.h}</p>
+  ${z.h?`<h4>Woran es hakt</h4><p>${z.h}</p>`:""}
   <h4>Offene Fragen dahinter</h4><ul>${z.o.map(x=>{const q=QS.find(y=>y.t===x);return `<li>${q?`<a href="#q-${q.id}">${x}</a>`:x}</li>`;}).join("")}</ul>
-  <div class="zq">${z.f.map(f=>FI[f]?`<a class="chip" href="#f-${f}">${FI[f].t}</a>`:"").join("")}</div>
+  ${z.f?`<div class="zq">${z.f.map(f=>FI[f]?`<a class="chip" href="#f-${f}">${FI[f].t}</a>`:"").join("")}</div>`:""}
   <h4>Quellen</h4><ul class="src">${z.q.map(([l,u])=>`<li><a href="${u}">${l}</a></li>`).join("")}</ul>
- </article>`).join("");
+ </article>`;
+function zukunft(){
+ $("#sp-list").innerHTML=(FW.spin||[]).map(x=>`<div><small>${x.j} · ${x.a}</small><b>${x.t}</b><p>${x.h}</p><ul class="src">${x.q.map(([l,u])=>`<li><a href="${u}">${l}</a></li>`).join("")}</ul></div>`).join("");
+ $("#zt-list").innerHTML=ZT.map(z=>zCard(z,false)).join("");
+ $("#bl-list").innerHTML=(FW.blind||[]).map(z=>zCard(z,true)).join("");
 }
 $("#nav-ang").textContent=ANG.length;
 $("#ag-lead").textContent=`Von ${QS.length} offenen Fragen hängen ${ANG.length} an Rechenarbeit, nicht an einem neuen Experiment. Die kann man heute angehen, und zwar günstiger als je zuvor. Der Untertab daneben fragt andersherum: Welche Technik fehlt uns noch, so wie vor 1970 das GPS fehlte?`;
@@ -958,6 +989,7 @@ function route(){
   $("#ag-jetzt").hidden=z;$("#ag-zukunft").hidden=!z;
   $("#ag-h1").textContent=z?"Welche Technik fehlt uns noch?":"Was lässt sich jetzt anpacken?";
   $("#sub-a").setAttribute("aria-current",z?"false":"page");$("#sub-z").setAttribute("aria-current",z?"page":"false");
+  if(!z)eigen();
   if(!z)$("#sub-a").setAttribute("aria-current","page");else $("#sub-a").removeAttribute("aria-current");
   if(z)$("#sub-z").setAttribute("aria-current","page");else $("#sub-z").removeAttribute("aria-current");
   window.scrollTo(0,0);document.title=(z?"Zukunftstechnologien":"Angreifen")+T;return;}

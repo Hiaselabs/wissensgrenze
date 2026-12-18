@@ -34,6 +34,9 @@ function save(data, file = FILE) {
     'log:[\n' + lines(FW.log) + '\n],\n' +
     'fields:[\n' + lines(FW.fields) + '\n],\n';
   if (FW.zt) out += 'zt:[\n' + lines(FW.zt) + '\n],\n';
+  if (FW.spin) out += 'spin:[\n' + lines(FW.spin) + '\n],\n';
+  if (FW.blind) out += 'blind:[\n' + lines(FW.blind) + '\n],\n';
+  if (FW.eigen) out += 'eigen:[' + (FW.eigen.length ? '\n' + lines(FW.eigen) + '\n' : '') + '],\n';
   out += 'q:[\n' + FW.q.map(q => JSON.stringify(sortKeys(q))).join(',\n') + '\n]};\n';
   fs.writeFileSync(file, out, 'utf8');
 }
