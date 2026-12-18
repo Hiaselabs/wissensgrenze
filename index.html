@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FrontierWatch Wissensgrenze</title>
-<meta name="claude:search" content="Ein Scoreboard der großen offenen Fragen der Wissenschaft: von Dunkler Energie, Riemann-Hypothese und der Frage, wie eine Zelle funktioniert, über Narkose, Alzheimer und Bewusstsein bis zu Kernfusion, Reibung und unentzifferten Schriften. Jede Frage hat einen Verständnis-Score von 0 bis 100, einen Verlauf seit 1900 als Liniengrafik, eine Prognose für 2035, einen KI-Hebel, Theorien, Meilensteine, neueste Forschung mit Kennzeichnung begutachtet oder Vorab, eine Simulationsidee und Quellen. Ein Neu-Tab zeigt alles aus dem letzten Update. Spielbare Simulationen: Turing-Muster, Phasentrennung wie in Zelltröpfchen, Collatz-Folgen. Dazu ein Rätsel-Atlas mit ungelösten Fällen der Archäologie und Geologie. Dunkles Monitoring-Dashboard wie ein Lagezentrum.">
+<meta name="claude:search" content="Mit einer Ansicht „Angreifen“: welche Fragen sich jetzt mit KI lohnen, was ein Rechenangriff heute, vor einem Jahr und in einem Jahr kostet, wer zuletzt daran geforscht hat, und ein Untertab „Zukunftstechnologien“ mit Schlüsseltechniken nach dem Vorbild GPS. Ein Scoreboard der großen offenen Fragen der Wissenschaft: von Dunkler Energie, Riemann-Hypothese und der Frage, wie eine Zelle funktioniert, über Narkose, Alzheimer und Bewusstsein bis zu Kernfusion, Reibung und unentzifferten Schriften. Jede Frage hat einen Verständnis-Score von 0 bis 100, einen Verlauf seit 1900 als Liniengrafik, eine Prognose für 2035, einen KI-Hebel, Theorien, Meilensteine, neueste Forschung mit Kennzeichnung begutachtet oder Vorab, eine Simulationsidee und Quellen. Ein Neu-Tab zeigt alles aus dem letzten Update. Spielbare Simulationen: Turing-Muster, Phasentrennung wie in Zelltröpfchen, Collatz-Folgen. Dazu ein Rätsel-Atlas mit ungelösten Fällen der Archäologie und Geologie. Dunkles Monitoring-Dashboard wie ein Lagezentrum.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -66,6 +66,7 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
     <a href="#start" data-v="start">Überblick</a>
     <a href="#neu" data-v="neu">Neu <span class="cnt" id="nav-neu"></span></a>
     <a href="#fragen" data-v="fragen">Alle Fragen</a>
+    <a href="#angreifen" data-v="angreifen">Angreifen <span class="cnt" id="nav-ang"></span></a>
     <a href="#sim" data-v="sim">Simulationen</a>
     <a href="#raetsel" data-v="raetsel">Rätsel-Atlas</a>
     <a href="#methode" data-v="methode">Methode</a>
@@ -168,7 +169,7 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
 </section>
 <section class="in sec">
   <h2>Beansprucht 2026, Prüfung läuft</h2>
-  <p class="sub">Drei große Probleme, für die 2026 KI-gestützte Beweise veröffentlicht wurden. Maschinell geprüft heißt noch nicht anerkannt: Begutachtung und menschliches Verständnis laufen.</p>
+  <p class="sub">Große Probleme, für die 2026 KI-gestützte Beweise veröffentlicht wurden. Maschinell geprüft heißt noch nicht anerkannt: Begutachtung und menschliches Verständnis laufen.</p>
   <div class="claims" id="claims"></div>
 </section>
 <section class="in sec">
@@ -271,6 +272,7 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
   <h1>Was mit diesem Update dazukam</h1>
   <p class="lead">Hier steht nur, was neu auf der Seite ist: neue Fragen und Meldungen, die bei der letzten Recherche gefunden wurden. Jede Meldung trägt ein Etikett, wie belastbar sie ist.</p>
   <p class="pnote"><span class="pb p0">Fachjournal</span> begutachtet erschienen · <span class="pb p1">Vorab</span> noch nicht begutachtet: Preprint, Vortrag oder Firmenangabe · <span class="pb">Meldung</span> Pressemitteilung oder Bericht, Begutachtung nicht geprüft</p>
+  <p class="pnote" id="nu-what" style="max-width:62em;color:#c5cfee"></p>
   <div class="nst" id="nu-st"></div>
   <div class="scroll" id="nu-f" role="group" aria-label="Filter"></div>
   <div id="nu-l"></div>
@@ -307,6 +309,90 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
   <p id="fq-n"></p>
   <div class="qh"><span>Frage</span><span>Heute · Prognose 2035</span><span>Score</span><span>KI</span></div>
   <div class="ql" id="fq-l"></div>
+</section>
+</main>
+
+<main id="v-angreifen" hidden>
+<style>
+.ag{padding-top:32px;padding-bottom:56px}.ag h1{font-size:clamp(30px,3.6vw,42px)}
+.ag .lead{font-size:17px;color:#d3dbf5;max-width:52em}
+.subt{display:flex;gap:8px;margin:22px 0 6px}
+.agk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.agk>div{background:var(--b1);border:1px solid #1c2650;border-radius:14px;padding:14px 16px}
+.agk b{display:block;font:600 26px/1.1 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.agk span{font-size:14px;color:var(--mute)}
+.ag h2{font-size:24px;margin:30px 0 4px}.ag .sub{color:var(--mute);margin:0;max-width:62ch}
+.agl{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.agl>li{border-bottom:1px solid var(--line)}
+.agl a{display:grid;grid-template-columns:minmax(0,1fr) 13.5em 4.6em;gap:6px 16px;align-items:center;padding:14px 6px;margin:0 -6px;border-radius:10px;color:var(--ink);text-decoration:none}
+.agl a:hover{background:rgba(111,148,255,.07)}
+.agl .nm{font-weight:600;font-size:16px;line-height:1.25}
+.agl .nm small{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:3px}
+.agl .co{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.agl .co b{white-space:nowrap}
+.agl .co b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.agl .sc{text-align:right}.agl .sc b{font:600 20px/1 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.agl .sc span{display:block;font-size:12px;color:var(--mute);margin-top:3px}
+.kt{display:inline-flex;align-items:center;gap:5px;font:600 12px/1.2 Inter,sans-serif;padding:4px 8px;border-radius:999px;box-shadow:inset 0 0 0 1px currentColor;white-space:nowrap}
+.k-r{color:var(--grn)}.k-rd{color:var(--ice)}.k-l{color:var(--amb)}.k-g{color:#c6a0ff}
+.ktab{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;white-space:normal}
+.ktab th,.ktab td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ktab td.n,.ktab th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ktab thead th{color:var(--mute);font-weight:500;font-size:13px}
+.zg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:16px}
+.zc{background:var(--b1);border:1px solid #1c2650;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.zc .zh{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.zc h3{font:600 20px/1.2 "Inter Tight",Inter,sans-serif}
+.zc p{margin:0;font-size:15px;color:#c5cfee}
+.zc h4{margin:4px 0 0;font:600 13px/1.3 Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.zc ul{margin:0;padding-left:18px;font-size:14px}.zc li{margin:3px 0}
+.zc .zq{display:flex;flex-wrap:wrap;gap:6px}
+.zs{display:inline-flex;align-items:center;gap:6px;font:600 12px Inter,sans-serif;white-space:nowrap}
+.zs i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.z0{color:var(--mute)}.z1{color:var(--cob)}.z2{color:var(--amb)}.z3{color:var(--grn)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.gl a{display:block;padding:14px 16px;border-radius:14px;background:var(--b1);border:1px solid #1c2650;color:var(--ink);text-decoration:none}
+.gl a:hover{border-color:var(--l2)}
+.gl b{display:block;font-size:16px;line-height:1.25}.gl a>span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:820px){.agk{grid-template-columns:repeat(2,minmax(0,1fr))}.agl a{grid-template-columns:minmax(0,1fr) 4.6em}.agl .co{grid-column:1/-1}}
+@media(max-width:700px){
+ .ktab thead{display:none}
+ .ktab tr{display:grid;grid-template-columns:minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--line)}
+ .ktab td{border:0;padding:3px 0;text-align:left!important}
+ .ktab td[data-l]::before{content:attr(data-l) ": ";color:var(--mute);font-size:13px}
+ .ag .tw{overflow-x:visible}
+}
+</style>
+<section class="in ag">
+  <p class="eye">Angreifen · Stand <span class="st2"></span></p>
+  <h1 id="ag-h1">Was lässt sich jetzt anpacken?</h1>
+  <p class="lead" id="ag-lead"></p>
+  <nav class="subt scroll" aria-label="Unterseiten">
+    <a class="chip" href="#angreifen" id="sub-a">Jetzt angreifbar</a>
+    <a class="chip" href="#zukunft" id="sub-z">Zukunftstechnologien</a>
+  </nav>
+
+  <div id="ag-jetzt">
+    <div class="agk" id="ag-kpi"></div>
+    <h2>Fragen, bei denen sich ein Rechenangriff lohnt</h2>
+    <p class="sub">Sortiert nach KI-Hebel. Dabei sind nur Fragen, bei denen die nächste Hürde Rechenarbeit ist und nicht ein neues Experiment. Rechts steht, was ein ernsthafter Rechenangriff heute ungefähr kostet.</p>
+    <ul class="agl" id="ag-list"></ul>
+    <h2>Was so ein Angriff kostet</h2>
+    <p class="sub">Grobe Größenordnungen für die reine Rechenzeit, nicht für Personal oder Labor. Epoch AI misst, dass eine bestimmte KI-Leistung jedes Jahr etwa 13-mal billiger wird. Daraus ergeben sich die Spalten links und rechts: eine Frage, die heute 10.000 Euro Rechenzeit kostet, hätte vor einem Jahr rund 130.000 gekostet und sollte in einem Jahr für etwa 800 Euro zu haben sein.</p>
+    <div class="tw"><table class="ktab"><thead><tr><th>Was die Frage braucht</th><th class="n">vor einem Jahr</th><th class="n">heute</th><th class="n">in einem Jahr</th><th class="n">Fragen</th></tr></thead><tbody id="ag-kosten"></tbody></table></div>
+    <p class="sub" style="margin-top:10px">Bei Fragen mit Labor- oder Großgerätebedarf sagt die Rechenzeit wenig: Dort kostet der Versuch selbst ein Vielfaches und wird nicht billiger. Quelle für den Preisverfall: <a href="https://epoch.ai/publications/the-plunging-price-of-thought">Epoch AI, The Plunging Price of Thought</a>.</p>
+    <h2>Schon erledigt</h2>
+    <p class="sub">Fragen, die als gelöst gelten oder bei denen eine Lösung vorliegt und gerade geprüft wird.</p>
+    <div class="gl" id="ag-done"></div>
+  </div>
+
+  <div id="ag-zukunft" hidden>
+    <h2>Acht Techniken, die das nächste GPS sein könnten</h2>
+    <p class="sub">GPS wurde für die Raumfahrt und das Militär entwickelt und steckt heute in jedem Handy, jedem Mähdrescher und jedem Stromnetz. Hier stehen Techniken, die diesen Weg vor sich haben könnten: was sie brächten, woran es hakt und welche offenen Fragen der Wissensgrenze dahinterstehen.</p>
+    <div class="zg" id="zt-list"></div>
+    <h2>Blindspots</h2>
+    <p class="sub">Die ehrliche Lücke: Das Nützlichste ist oft das, woran gerade niemand denkt. GPS stand vor 1970 auf keiner Wunschliste, weil niemand wusste, dass man es vermissen würde. Die Liste oben ist deshalb nur das Sichtbare. Wer eine Technik vermisst, kann sie beim nächsten Update ergänzen lassen.</p>
+  </div>
 </section>
 </main>
 
@@ -459,6 +545,15 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
         <p><span class="sb s-off"><i></i>Offen</span> kaum Bewegung · <span class="sb s-prog"><i></i>Fortschritt</span> messbare Schritte · <span class="sb s-claim"><i></i>Lösung beansprucht</span> veröffentlicht, Prüfung läuft · <span class="sb s-done"><i></i>Gelöst</span> anerkannt</p>
         <p><span class="nb">Neu</span> kam mit dem letzten Update dazu. <span class="pb p0">Fachjournal</span> begutachtet erschienen, <span class="pb p1">Vorab</span> noch nicht begutachtet, <span class="pb">Meldung</span> Pressemitteilung oder Bericht.</p>
       </section>
+      <section><h2>Kosten und „jetzt angreifbar“</h2>
+        <p>Jede Frage bekommt eine von vier Klassen, je nachdem, was die nächste Hürde ist: reines Rechnen, Rechnen auf vorhandenen Daten, neue Experimente oder ein Großgerät. Die Klasse ist eine Einschätzung, keine Messung.</p>
+        <p>Als „jetzt angreifbar“ gilt eine Frage, wenn die nächste Hürde Rechenarbeit ist, der KI-Hebel mindestens 70 beträgt, die Frage nicht als gelöst gilt und ein offener Schritt benannt ist.</p>
+        <p>Die Kostenspannen sind Größenordnungen für reine Rechenzeit, ohne Personal, Geräte und Daten. Für die Spalten „vor einem Jahr“ und „in einem Jahr“ wird der von <a href="https://epoch.ai/publications/the-plunging-price-of-thought">Epoch AI</a> gemessene Preisverfall von rund Faktor 13 pro Jahr angewendet. Das gilt für eine gleichbleibende Leistung, nicht für die Spitze: Die teuersten Modelle werden eher teurer.</p>
+        <p>Unter „Zuletzt dabei“ stehen die Einrichtungen aus den Quellen der Frage. Das ist keine vollständige Liste aller Gruppen, die daran arbeiten.</p>
+      </section>
+      <section><h2>Zukunftstechnologien</h2>
+        <p>Der Untertab sammelt Techniken, die den Weg von GPS vor sich haben könnten: aus der Forschung in den Alltag. Je Technik stehen der Stand, was sie brächte, woran es hakt und welche offenen Fragen dieser Seite dahinterstehen. Der Abschnitt „Blindspots“ sagt offen, dass die wichtigsten Kandidaten gerade die sind, die noch niemand auf der Liste hat.</p>
+      </section>
       <section><h2>Grenzen</h2>
         <p>Alle Werte sind Einschätzungen aus den verlinkten Quellen, keine Messung. Der Verlauf ist eine nachträgliche Schätzung. Bei den 2026 beanspruchten Beweisen ist der Stand vorläufig. Wo eine Quelle fehlt, ist die Aussage Lehrbuchwissen.</p>
       </section>
@@ -589,11 +684,14 @@ $("#ix-t").innerHTML=`<table><thead><tr><th>Feld</th>${YRS.map(y=>`<th>${y}</th>
 $("#sm").innerHTML=fs.map(f=>`<a class="smc" href="#f-${f.id}"><div class="h"><span>${f.t}</span><b>${r0(f.u)}</b></div><div class="d"><span class="dl">${sg(f.u-f.h[I2000])}</span> seit 2000 · 2035: ${r0(f.z)}</div><div class="lc" data-sm="${f.id}"></div></a>`).join("");
 const smDraw=()=>document.querySelectorAll("[data-sm]").forEach(el=>{const f=fs.find(x=>x.id===el.dataset.sm);lc(el,{mini:true,h:64,pts:series(f.h,f.u),fc:[[NOW,f.u],[FUT,f.z]],x0:1900,x1:FUT,bg:"#0a1024"});});
 const nN=NEWN.filter(o=>o.n[3]===0).length,nP=NEWN.filter(o=>o.n[3]===1).length;
-$("#nav-neu").textContent=NEWQ.length+NEWN.length;
-$("#nu-sub").textContent=`Version ${V} vom ${FW.stand}: neue Fragen, vor allem zur Frage „Wie funktioniert das eigentlich?“, und frische Meldungen. Rot markiert ist alles, was mit diesem Update dazukam.`;
+const nNeu=NEWQ.length+NEWN.length;
+$("#nav-neu").textContent=nNeu||"";
+if(!nNeu)$("#nav-neu").hidden=true;
+$("#nu-sub").textContent=nNeu?`Version ${V} vom ${FW.stand}: ${NEWQ.length} neue Fragen und ${NEWN.length} neue Meldungen. Rot markiert ist alles, was mit diesem Update dazukam.`:FW.log[0][1];
 $("#nu-row").innerHTML=`<span><b>${NEWQ.length}</b>neue Fragen</span><span><b>${NEWN.length}</b>neue Meldungen</span><span><b>${nN}</b>davon Fachjournal</span><span><b>${nP}</b>davon Vorab, unbegutachtet</span>`;
 const nwCard=o=>`<a class="nw" href="#q-${o.q.id}"><time>${fd(o.d)}</time><span class="bd">${isN(o.n)?NB+pb(o.n):""}</span><b>${o.q.t}</b><span>${o.x}</span></a>`;
 $("#nu-news").innerHTML=NEWN.slice(0,6).map(nwCard).join("");
+if(!nNeu){$("#nu-row").hidden=true;$("#nu-news").hidden=true;}
 $("#claims").innerHTML=claims.map(q=>`<a class="cl" href="#q-${q.id}"><div class="cm"><span>${FI[q.f].t}</span>${sb(q.s)}</div><h3>${q.t}</h3><p>${q.n.length?q.n[q.n.length-1][1]:q.k}</p><span class="go">Prüfstand ansehen →</span></a>`).join("");
 $("#news").innerHTML=NW.slice(0,9).map(nwCard).join("");
 const rk=(L,val,cls,z)=>L.map(q=>`<li><a href="#q-${q.id}"><span>${q.t}<small>${FI[q.f].t}</small></span><b>${val(q)}</b>${bar(cls==="ai"?q.ai:q.u,z===true?q.z:null,cls,z==="g"?`<i class="c" style="left:calc(${hv(q,I2020)}% - 1.5px)"></i>`:"")}</a></li>`).join("");
@@ -617,6 +715,12 @@ const qHTML=q=>{
   ${q.n.length?`<section><h4>Neueste Forschung</h4><ul class="tl">${[...q.n].sort((a,b)=>a[0]<b[0]?1:-1).map(x=>`<li class="${isN(x)?"nn":""}"><div class="tm">${fd(x[0])} ${isN(x)?NB+pb(x):""}</div>${x[1]}</li>`).join("")}</ul></section>`:""}
   ${q.sim?`<section class="simb"><h4>Simulationsidee</h4>${q.sim}${PLAY[q.id]?`<br><a href="#${PLAY[q.id]}">Jetzt ausprobieren →</a>`:""}</section>`:""}
   <section class="kib"><h4>Wie KI helfen kann</h4>${q.ki}</section>
+  <section><h4>Was ein Angriff braucht</h4><p style="margin:.2em 0 .6em">${kt(q.kk)} ${KK[q.kk].d}</p>
+   <div class="tw"><table class="ktab"><thead><tr><th class="n">Rechenzeit vor einem Jahr</th><th class="n">heute</th><th class="n">in einem Jahr</th></tr></thead><tbody><tr><td class="n" data-l="vor einem Jahr">${span(q.kk,FACTOR)}</td><td class="n" data-l="heute"><b>${span(q.kk,1)}</b></td><td class="n" data-l="in einem Jahr">${span(q.kk,1/FACTOR)}</td></tr></tbody></table></div>
+   <p class="mute" style="font-size:13px;margin:.6em 0 0">Grobe Größenordnung nur für Rechenzeit, ohne Personal und Geräte. Preisverfall nach Epoch AI: je Jahr etwa Faktor 13.${q.kk==="l"||q.kk==="g"?" Hier entscheidet ohnehin das Experiment, nicht der Rechner.":""}</p>
+   ${q.wer?`<p style="margin:.6em 0 0;font-size:14px"><span class="mute" style="font-size:13px">Zuletzt dabei, laut den Quellen unten:</span> ${q.wer.join(", ")}</p>`:""}
+   ${q.ang?`<p style="margin:.6em 0 0"><a class="btn" href="#angreifen">In der Liste „Jetzt angreifbar“ ansehen</a></p>`:""}
+  </section>
   ${q.r?`<section><a class="btn rl" href="#r-${q.r}">Im Rätsel-Atlas ansehen</a></section>`:""}
   ${q.src.length?`<section><h4>Quellen</h4><ul class="src">${q.src.map(([l,u])=>`<li><a href="${u}">${l}</a></li>`).join("")}</ul></section>`:""}
  </div></div></div></details>`;
@@ -645,6 +749,7 @@ function feld(id,openQ){
 let NF=ls.nf||"alle";
 function neu(){
  $("#nu-eye").textContent=`Neu · Version ${V} · Stand ${FW.stand}`;
+ $("#nu-what").innerHTML=`<b>Version ${V}:</b> ${FW.log[0][1].replace(/^Version \d+: /,"")}`;
  $("#nu-st").innerHTML=[[NEWQ.length,"neue Fragen"],[NEWN.length,"neue Meldungen"],[nN,"davon Fachjournal"],[nP,"davon Vorab, unbegutachtet"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
  $("#nu-f").innerHTML=[["alle","Alles"],["q","Neue Fragen"],["n","Neue Meldungen"],["p1","Nur Vorab"],["p0","Nur Fachjournal"]].map(([k,v])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${NF===k}">${v}</button>`).join("");
  let h="";
@@ -786,11 +891,59 @@ function rList(openId){
 }
 $("#r-cat").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;RF=b.dataset.c;rList();});
 
+/* ---------- Angreifen: Kosten, jetzt angreifbare Fragen, Zukunftstechnologien ---------- */
+// Was die Frage als Nächstes braucht, und was die reine Rechenzeit dafür heute ungefähr kostet.
+const KK={
+ r:{t:"Reines Rechnen",d:"Beweisen, Suchen, Simulieren. KI kann direkt ran.",lo:500,hi:20000},
+ rd:{t:"Rechnen auf vorhandenen Daten",d:"Die Messdaten liegen schon da und müssen ausgewertet werden.",lo:5000,hi:200000},
+ l:{t:"Neue Experimente nötig",d:"Rechnen hilft beim Planen, entschieden wird es im Labor.",lo:5000,hi:100000},
+ g:{t:"Großgerät nötig",d:"Teleskop, Detektor, Reaktor oder Bohrung. Rechenzeit ist hier Nebensache.",lo:20000,hi:500000}};
+const FACTOR=13;   // Epoch AI: eine bestimmte KI-Leistung wird je Jahr etwa 13-mal billiger
+const eur=v=>{
+ const r=n=>{const e=Math.pow(10,Math.floor(Math.log10(n)));return Math.round(n/e)*e;};
+ const n=r(v);
+ if(n>=1e9)return (n/1e9).toLocaleString("de-DE")+" Mrd. €";
+ if(n>=1e6)return (n/1e6).toLocaleString("de-DE")+" Mio. €";
+ return n.toLocaleString("de-DE")+" €";};
+const span=(k,m)=>eur(KK[k].lo*m)+" bis "+eur(KK[k].hi*m);
+const kt=k=>`<span class="kt k-${k}">${KK[k].t}</span>`;
+const ANG=QS.filter(q=>q.ang).sort((a,b)=>b.ai-a.ai||a.u-b.u);
+const DONE=QS.filter(q=>q.s==="done"||q.s==="claim").sort((a,b)=>b.u-a.u);
+const ZT=FW.zt||[];
+const ZS=["Idee","im Labor","erster echter Test","kommt gerade"];
+
+function angreifen(){
+ $("#ag-kpi").innerHTML=`<div><b>${ANG.length}</b><span>Fragen, bei denen Rechnen die nächste Hürde ist</span></div>`+
+  `<div><b>${QS.filter(q=>q.kk==="l"||q.kk==="g").length}</b><span>Fragen, die erst ein Experiment braucht</span></div>`+
+  `<div><b>${eur(KK.r.hi)}</b><span>obere Schätzung für einen reinen Rechenangriff heute</span></div>`+
+  `<div><b>${DONE.length}</b><span>gelöst oder in Prüfung</span></div>`;
+ $("#ag-list").innerHTML=ANG.map(q=>`<li><a href="#q-${q.id}">
+  <span class="nm">${q.t}<small>${FI[q.f].t} · ${q.angl}: ${q.ang}${q.wer?" · zuletzt dabei: "+q.wer.join(", "):""}</small></span>
+  <span class="co">${kt(q.kk)}<b>${span(q.kk,1)}</b>Rechenzeit heute</span>
+  <span class="sc"><b>${q.ai}</b><span>KI-Hebel</span></span></a></li>`).join("");
+ $("#ag-kosten").innerHTML=Object.entries(KK).map(([k,v])=>`<tr><td>${kt(k)}<br><span class="mute" style="font-size:13px">${v.d}</span></td><td class="n" data-l="vor einem Jahr">${span(k,FACTOR)}</td><td class="n" data-l="heute"><b>${span(k,1)}</b></td><td class="n" data-l="in einem Jahr">${span(k,1/FACTOR)}</td><td class="n" data-l="Fragen dieser Art">${QS.filter(q=>q.kk===k).length}</td></tr>`).join("");
+ $("#ag-done").innerHTML=DONE.map(q=>`<a href="#q-${q.id}"><b>${q.t}</b><span>${FI[q.f].t} · ${sb(q.s)} · Verständnis ${q.u}</span></a>`).join("");
+}
+function zukunft(){
+ $("#zt-list").innerHTML=ZT.map(z=>`<article class="zc">
+  <div class="zh"><span class="zs z${z.st}"><i></i>${ZS[z.st]}</span><span>breiter Einsatz: ${z.j}</span></div>
+  <h3>${z.t}</h3><p>${z.k}</p>
+  <h4>Was es brächte</h4><p>${z.w}</p>
+  <h4>Woran es hakt</h4><p>${z.h}</p>
+  <h4>Offene Fragen dahinter</h4><ul>${z.o.map(x=>{const q=QS.find(y=>y.t===x);return `<li>${q?`<a href="#q-${q.id}">${x}</a>`:x}</li>`;}).join("")}</ul>
+  <div class="zq">${z.f.map(f=>FI[f]?`<a class="chip" href="#f-${f}">${FI[f].t}</a>`:"").join("")}</div>
+  <h4>Quellen</h4><ul class="src">${z.q.map(([l,u])=>`<li><a href="${u}">${l}</a></li>`).join("")}</ul>
+ </article>`).join("");
+}
+$("#nav-ang").textContent=ANG.length;
+$("#ag-lead").textContent=`Von ${QS.length} offenen Fragen hängen ${ANG.length} an Rechenarbeit, nicht an einem neuen Experiment. Die kann man heute angehen, und zwar günstiger als je zuvor. Der Untertab daneben fragt andersherum: Welche Technik fehlt uns noch, so wie vor 1970 das GPS fehlte?`;
+document.querySelectorAll(".st2").forEach(e=>{e.textContent=FW.stand;});
+
 /* ---------- Methode ---------- */
 $("#log").innerHTML=FW.log.map(([d,x])=>{const p=d.split("-");return `<li><time>${+p[2]}. ${MON[+p[1]-1]} ${p[0]}</time>${x}</li>`;}).join("");
 
 /* ---------- Router ---------- */
-const VW=["start","feld","neu","fragen","sim","raetsel","methode"];
+const VW=["start","feld","neu","fragen","angreifen","sim","raetsel","methode"];
 function show(v){VW.forEach(x=>{$("#v-"+x).hidden=x!==v;});document.querySelectorAll(".nav a[data-v]").forEach(a=>{const on=a.dataset.v===v||(v==="feld"&&a.dataset.v==="start");if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
  const s=v==="sim";if(s&&!simOn){simOn=true;requestAnimationFrame(simLoop);}if(!s)simOn=false;}
 const T=" · FrontierWatch Wissensgrenze";
@@ -800,6 +953,14 @@ function route(){
  if(h.startsWith("q-")){const q=QS.find(x=>x.id===h.slice(2));if(q){show("feld");feld(q.f,q.id);document.title=q.t+T;return;}}
  if(h==="raetsel"||h.startsWith("r-")){show("raetsel");const id=h.startsWith("r-")?h.slice(2):null;if(id){const t=R.find(x=>x.id===id);if(t&&RF!=="alle"&&t.c!==RF)RF="alle";}rList(id);if(!id)window.scrollTo(0,0);document.title="Rätsel-Atlas"+T;return;}
  if(h==="fragen"){show("fragen");stChips();list();window.scrollTo(0,0);document.title="Alle Fragen"+T;return;}
+ if(h==="angreifen"||h==="zukunft"){const z=h==="zukunft";show("angreifen");
+  if(z)zukunft();else angreifen();
+  $("#ag-jetzt").hidden=z;$("#ag-zukunft").hidden=!z;
+  $("#ag-h1").textContent=z?"Welche Technik fehlt uns noch?":"Was lässt sich jetzt anpacken?";
+  $("#sub-a").setAttribute("aria-current",z?"false":"page");$("#sub-z").setAttribute("aria-current",z?"page":"false");
+  if(!z)$("#sub-a").setAttribute("aria-current","page");else $("#sub-a").removeAttribute("aria-current");
+  if(z)$("#sub-z").setAttribute("aria-current","page");else $("#sub-z").removeAttribute("aria-current");
+  window.scrollTo(0,0);document.title=(z?"Zukunftstechnologien":"Angreifen")+T;return;}
  if(h==="neu"){show("neu");neu();window.scrollTo(0,0);document.title="Neu"+T;return;}
  if(h==="sim"||h.startsWith("sim-")){show("sim");cz();ideen();const el=h!=="sim"&&document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));else window.scrollTo(0,0);document.title="Simulationen"+T;return;}
  if(h==="methode"){show("methode");window.scrollTo(0,0);document.title="Methode"+T;return;}

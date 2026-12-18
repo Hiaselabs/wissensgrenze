@@ -12,11 +12,13 @@ Jede Frage hat:
 - Theorien mit Einschätzung, Schritte zur Lösung, neueste Forschung und Quellen
 - eine **Simulationsidee**, was man bauen könnte, um die Frage besser zu verstehen
 
+Die Ansicht **Angreifen** sortiert die Fragen danach, ob die nächste Hürde Rechenarbeit oder ein Experiment ist, nennt die Einrichtungen aus den Quellen und schätzt, was ein Rechenangriff heute, vor einem Jahr und in einem Jahr kostet (Preisverfall nach Epoch AI, rund Faktor 13 pro Jahr). Der Untertab **Zukunftstechnologien** sammelt acht Techniken, die den Weg von GPS vor sich haben könnten, mit den offenen Fragen dahinter.
+
 Dazu kommen ein **Neu-Tab** mit allem aus dem letzten Update (gekennzeichnet als *Fachjournal*, *Vorab* oder *Meldung*), drei spielbare **Simulationen** (Turing-Muster, Tröpfchenbildung wie in Zellen, Collatz-Folgen) und der eingebundene **Rätsel-Atlas** mit ungelösten Fällen aus Archäologie und Geologie.
 
 ## Stand
 
-Version 2 vom 17. Dezember 2026: 93 Fragen in 12 Feldern, Gesamtindex 40 von 100.
+Version 4 vom 18. Dezember 2026: 99 Fragen in 12 Feldern, Gesamtindex 40 von 100.
 
 ## Ansehen
 
@@ -30,6 +32,7 @@ Die Seite ist reines HTML ohne Build-Schritt. `index.html` im Browser öffnen od
 | `data/fragen.js` | Alle Fragen, eine pro Zeile. Der Kopfkommentar erklärt jedes Feld |
 | `data/raetsel.js` | Die Fälle des Rätsel-Atlas |
 | `tools/check.js` | Prüft `data/fragen.js` vor einem Update: `node tools/check.js` |
+| `tools/lib.js` | Liest und schreibt `data/fragen.js` im gleichen Format (für Skripte) |
 
 ## Aktualisierung
 
