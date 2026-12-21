@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FrontierWatch Wissensgrenze</title>
-<meta name="claude:search" content="Mit einer Ansicht „Angreifen“: welche Fragen sich jetzt mit KI lohnen, was ein Rechenangriff heute, vor einem Jahr und in einem Jahr kostet, wer zuletzt daran geforscht hat, und ein Untertab „Zukunftstechnologien“ mit Schlüsseltechniken nach dem Vorbild GPS. Ein Scoreboard der großen offenen Fragen der Wissenschaft: von Dunkler Energie, Riemann-Hypothese und der Frage, wie eine Zelle funktioniert, über Narkose, Alzheimer und Bewusstsein bis zu Kernfusion, Reibung und unentzifferten Schriften. Jede Frage hat einen Verständnis-Score von 0 bis 100, einen Verlauf seit 1900 als Liniengrafik, eine Prognose für 2035, einen KI-Hebel, Theorien, Meilensteine, neueste Forschung mit Kennzeichnung begutachtet oder Vorab, eine Simulationsidee und Quellen. Ein Neu-Tab zeigt alles aus dem letzten Update. Spielbare Simulationen: Turing-Muster, Phasentrennung wie in Zelltröpfchen, Collatz-Folgen. Dazu ein Rätsel-Atlas mit ungelösten Fällen der Archäologie und Geologie. Dunkles Monitoring-Dashboard wie ein Lagezentrum.">
+<meta name="claude:search" content="Mit einer Ansicht „Angreifen“: welche Fragen sich jetzt mit KI lohnen, was ein Rechenangriff heute, vor einem Jahr und in einem Jahr kostet, wer zuletzt daran geforscht hat, und ein Untertab „Zukunftstechnologien“ mit Schlüsseltechniken nach dem Vorbild GPS. Ein Scoreboard der großen offenen Fragen der Wissenschaft: von Dunkler Energie, Riemann-Hypothese und der Frage, wie eine Zelle funktioniert, über Narkose, Alzheimer und Bewusstsein bis zu Kernfusion, Reibung und unentzifferten Schriften. Enthält auch das KI-Lagebild.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--b0:#050814;--b1:#0a1024;--b2:#101833;--b3:#16204a;--ink:#eaf0ff;--mute:#9aa6ca;--src:#b3bddc;--line:rgba(150,175,255,.16);--l2:#5d6c9e;--cob:#6f94ff;--ice:#78d5ff;--hot:#ff5f52;--amb:#ffae5c;--grn:#46e0a6;--trk:rgba(150,175,255,.12);--focus:#a9dcff}
@@ -69,7 +69,7 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
     <a href="#sim" data-v="sim">Simulationen</a>
     <a href="#raetsel" data-v="raetsel">Rätsel-Atlas</a>
     <a href="#methode" data-v="methode">Methode</a>
-    <a href="https://claude.ai/artifact/BMzannDi7CfgH6E21yvpFg">KI-Lagebild ↗</a>
+    <a href="#ki" data-v="ki">KI-Lagebild</a>
   </nav>
 </div></header>
 
@@ -404,7 +404,7 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
     <h2>So lief es bisher</h2>
     <p class="sub">Schlüsseltechniken entstehen oft für ein Ziel, das mit dem Alltag nichts zu tun hat, und machen danach alle reicher. Wie ein Traktor: Er nimmt niemandem das Essen weg, er ernährt mehr Menschen.</p>
     <div class="sp4" id="sp-list"></div>
-    <h2>Acht Techniken, die das nächste GPS sein könnten</h2>
+    <h2>Techniken, die das nächste GPS sein könnten</h2>
     <p class="sub">GPS wurde für die Raumfahrt und das Militär entwickelt und steckt heute in jedem Handy, jedem Mähdrescher und jedem Stromnetz. Hier stehen Techniken, die diesen Weg vor sich haben könnten: was sie brächten, woran es hakt und welche offenen Fragen der Wissensgrenze dahinterstehen.</p>
     <div class="zg" id="zt-list"></div>
     <h2>Blindspots: was uns fehlt, ohne dass wir es merken</h2>
@@ -519,6 +519,16 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
   <div class="scroll" id="r-cat"></div>
   <div id="r-l" style="margin-top:12px;border-top:1px solid var(--line)"></div>
 </section>
+</main>
+
+<main id="v-ki" hidden>
+<style>
+.ki{padding-top:32px;padding-bottom:12px}.ki h1{font-size:clamp(30px,3.6vw,42px)}.ki p{max-width:68ch;color:var(--mute);margin:10px 0 0}
+#ki-embed{margin:0 auto 40px;max-width:1400px}
+#ki-embed>a{display:block;padding:20px;color:var(--ice)}
+</style>
+<div class="in ki"><h1>KI-Lagebild</h1><p>Wie weit sind die KI-Modelle auf dem Weg zur Superintelligenz? Score, Stufen, Preise und Folgen für die Arbeit. Wird jeden Montag aktualisiert und läuft hier live mit.</p></div>
+<section id="ki-embed" title="FrontierWatch KI-Lagebild"><a href="https://claude.ai/artifact/BMzannDi7CfgH6E21yvpFg">KI-Lagebild öffnen</a></section>
 </main>
 
 <main id="v-methode" hidden>
@@ -973,7 +983,9 @@ document.querySelectorAll(".st2").forEach(e=>{e.textContent=FW.stand;});
 $("#log").innerHTML=FW.log.map(([d,x])=>{const p=d.split("-");return `<li><time>${+p[2]}. ${MON[+p[1]-1]} ${p[0]}</time>${x}</li>`;}).join("");
 
 /* ---------- Router ---------- */
-const VW=["start","feld","neu","fragen","angreifen","sim","raetsel","methode"];
+const VW=["start","feld","neu","fragen","angreifen","sim","raetsel","ki","methode"];
+let kiAn=false;
+async function kiEmbed(){if(kiAn)return;kiAn=true;try{const e=await(self.claude&&self.claude.use?self.claude.use("embed"):null);await e?.render?.(document.getElementById("ki-embed"),{server:"Artifacts",tool:"render_artifact",input:{slug:"https://claude.ai/artifact/BMzannDi7CfgH6E21yvpFg"}});}catch(err){}}
 function show(v){VW.forEach(x=>{$("#v-"+x).hidden=x!==v;});document.querySelectorAll(".nav a[data-v]").forEach(a=>{const on=a.dataset.v===v||(v==="feld"&&a.dataset.v==="start");if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
  const s=v==="sim";if(s&&!simOn){simOn=true;requestAnimationFrame(simLoop);}if(!s)simOn=false;}
 const T=" · FrontierWatch Wissensgrenze";
@@ -994,6 +1006,7 @@ function route(){
   window.scrollTo(0,0);document.title=(z?"Zukunftstechnologien":"Angreifen")+T;return;}
  if(h==="neu"){show("neu");neu();window.scrollTo(0,0);document.title="Neu"+T;return;}
  if(h==="sim"||h.startsWith("sim-")){show("sim");cz();ideen();const el=h!=="sim"&&document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));else window.scrollTo(0,0);document.title="Simulationen"+T;return;}
+ if(h==="ki"){show("ki");kiEmbed();window.scrollTo(0,0);document.title="KI-Lagebild"+T;return;}
  if(h==="methode"){show("methode");window.scrollTo(0,0);document.title="Methode"+T;return;}
  show("start");ixChart();smDraw();window.scrollTo(0,0);document.title="FrontierWatch Wissensgrenze";
 }
