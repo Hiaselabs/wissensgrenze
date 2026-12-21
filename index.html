@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grenzjäger</title>
+<meta name="claude:search" content="Grenzjäger, früher Wissensgrenze und FrontierWatch. Mit einer Ansicht „Angreifen“: welche Fragen sich jetzt mit KI lohnen, was ein Rechenangriff heute, vor einem Jahr und in einem Jahr kostet, wer zuletzt daran geforscht hat, und ein Untertab „Zukunftstechnologien“ mit Schlüsseltechniken nach dem Vorbild GPS. Ein Scoreboard der großen offenen Fragen der Wissenschaft: von Dunkler Energie, Riemann-Hypothese und der Frage, wie eine Zelle funktioniert, über Narkose, Alzheimer und Bewusstsein bis zu Kernfusion, Reibung un">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--b0:#050814;--b1:#0a1024;--b2:#101833;--b3:#16204a;--ink:#eaf0ff;--mute:#9aa6ca;--src:#b3bddc;--line:rgba(150,175,255,.16);--l2:#5d6c9e;--cob:#6f94ff;--ice:#78d5ff;--hot:#ff5f52;--amb:#ffae5c;--grn:#46e0a6;--trk:rgba(150,175,255,.12);--focus:#a9dcff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--b0);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 620px at 78% -8%,rgba(70,110,255,.2),transparent 62%),radial-gradient(820px 520px at -5% 108%,rgba(255,95,82,.07),transparent 60%),radial-gradient(rgba(150,175,255,.08) 1px,transparent 1.3px) 0 0/24px 24px}
+h1,h2,h3{margin:0;text-wrap:balance}h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.02em}
+h3{font:600 17px/1.3 Inter,sans-serif}p{margin:.5em 0}a{color:var(--ice);text-underline-offset:.2em}
+button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.in{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.eye{font:600 13px/1.3 Inter,sans-serif;color:var(--mute);margin:0 0 10px}.mute{color:var(--mute)}.num{font-variant-numeric:tabular-nums}
+.bar{position:relative;height:8px;border-radius:999px;background:var(--trk)}.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+.bar .z{background:rgba(120,213,255,.2);box-shadow:inset -2px 0 0 rgba(120,213,255,.75)}.bar .u{background:var(--cob)}.bar.ai .u{background:var(--ice)}
+.bar .c{left:auto;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--b1)}
+.sb{display:inline-flex;align-items:center;gap:6px;font:600 12px/1.2 Inter,sans-serif;padding:4px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px currentColor;white-space:nowrap;vertical-align:middle}.sb i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-off{color:#aab4d8}.s-prog{color:var(--cob)}.s-claim{color:var(--amb)}.s-done{color:var(--grn)}.s-part{color:var(--cob)}
+.nb{display:inline-flex;align-items:center;font:700 11px/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:6px;background:var(--hot);color:#1d0402;vertical-align:middle;white-space:nowrap}
+.pb{display:inline-flex;align-items:center;font:600 11px/1.2 Inter,sans-serif;padding:3px 8px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--l2);color:var(--mute);vertical-align:middle;white-space:nowrap}
+.pb.p0{color:var(--grn);box-shadow:inset 0 0 0 1px rgba(70,224,166,.55)}.pb.p1{color:var(--amb);box-shadow:inset 0 0 0 1px rgba(255,174,92,.6)}
+.dl{color:var(--grn);font-weight:600;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--l2);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--b2)}.btn.pri{background:var(--ice);border-color:var(--ice);color:#04121f;font-weight:600}
+.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}.scroll a,.scroll button{flex:none}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true],.chip[aria-current=page]{background:var(--ink);color:var(--b0);border-color:var(--ink)}
+.card{background:linear-gradient(180deg,#0e1633,#0a1026);border:1px solid #1c2650;border-radius:18px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.ch-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:10px}
+.ch-h h2{font-size:22px}.ch-h p{margin:0;font-size:13px;color:var(--mute)}
+/* Liniengrafik */
+.lc{position:relative;width:100%;touch-action:pan-y}.lc svg{display:block;overflow:visible}
+.lc .ax{fill:var(--mute);font:500 11px Inter,sans-serif;font-variant-numeric:tabular-nums}
+.lc .lb{fill:var(--ink);font:600 13px Inter,sans-serif;font-variant-numeric:tabular-nums}.lc .lb.mu{fill:var(--mute);font-weight:500}
+.tip{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-100%);background:#0b1230;border:1px solid var(--l2);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.35;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.tip b{font-variant-numeric:tabular-nums}.tip small{display:block;color:var(--mute);font-size:12px}
+.tv{margin-top:10px}.tv>summary{cursor:pointer;color:var(--mute);font-size:13px;min-height:32px;display:inline-flex;align-items:center}
+.tw{overflow-x:auto;margin-top:6px}.tw table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw th,.tw td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:right}.tw th:first-child,.tw td:first-child{text-align:left;position:sticky;left:0;background:#0c1430}
+.tw thead th{color:var(--mute);font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--b0);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:6px 22px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 19px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;padding:8px 0}
+.brand span{font:600 12px/1.2 Inter,sans-serif;padding:3px 9px;border-radius:999px;background:var(--ice);color:#04121f;letter-spacing:0}
+.nav{margin-left:auto}.nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:0 10px;min-height:44px;display:inline-flex;align-items:center;gap:6px;border-radius:8px}
+.nav a:hover{color:var(--ink)}.nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ice)}
+.nav .cnt{font:700 11px/1 Inter,sans-serif;padding:3px 6px;border-radius:6px;background:var(--hot);color:#1d0402}
+@media(max-width:820px){.top .in{gap:0}.nav{margin:0 -10px;width:calc(100% + 20px)}}
+</style>
+<header class="top"><div class="in">
+  <a class="brand" href="#start"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><g stroke="#ff2e88" transform="translate(-1.2 0.9)"><path d="M24 6v36" stroke-dasharray="2.5 4.5"/><path d="M7 31c9 0 11-13 23-13h10"/><path d="M35 13l5 5-5 5"/><circle cx="7" cy="31" r="2"/></g><g stroke="#00d1e0" transform="translate(1.2 -0.9)"><path d="M24 6v36" stroke-dasharray="2.5 4.5"/><path d="M7 31c9 0 11-13 23-13h10"/><path d="M35 13l5 5-5 5"/><circle cx="7" cy="31" r="2"/></g><g stroke="currentColor"><path d="M24 6v36" stroke-dasharray="2.5 4.5"/><path d="M7 31c9 0 11-13 23-13h10"/><path d="M35 13l5 5-5 5"/><circle cx="7" cy="31" r="2"/></g></svg>Grenzjäger <span>Wissenschaft &amp; KI</span></a>
+  <nav class="nav scroll" aria-label="Ansichten">
+    <a href="#start" data-v="start">Überblick</a>
+    <a href="#neu" data-v="neu">Neu <span class="cnt" id="nav-neu"></span></a>
+    <a href="#fragen" data-v="fragen">Alle Fragen</a>
+    <a href="#angreifen" data-v="angreifen">Angreifen <span class="cnt" id="nav-ang"></span></a>
+    <a href="#sim" data-v="sim">Simulationen</a>
+    <a href="#raetsel" data-v="raetsel">Rätsel-Atlas</a>
+    <a href="#methode" data-v="methode">Methode</a>
+    <a href="#ki" data-v="ki">KI-Lagebild</a>
+  </nav>
+</div></header>
+
+<main id="v-start">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"a c" "b c";gap:0 40px;align-items:start;padding-top:44px;padding-bottom:24px}
+.ha{grid-area:a}.hb{grid-area:b}.hero>.card{grid-area:c}
+.hero h1{font-size:clamp(32px,4.2vw,50px);line-height:1.06}
+.hero h1 b{color:var(--ice);font-weight:600}
+.lede{font-size:18px;line-height:1.5;color:#d3dbf5;margin-top:16px!important;max-width:34em}
+.facts{margin:22px 0 0;border-top:1px solid var(--line)}
+.facts>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts b{font:600 30px/1 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.facts span{font-size:15px;line-height:1.4;color:#d3dbf5}.facts small{display:block;color:var(--mute);font-size:13px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px!important}
+.cmp{display:flex;align-items:center;gap:6px;margin:0 0 6px}.cmp>span{font-size:13px;color:var(--mute);flex:none;margin-right:2px}
+.cmp .chip{min-height:34px;padding:0 11px;font-size:13px}
+.fr{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 3em;gap:14px;align-items:center;padding:11px 8px;margin:0 -8px;border-radius:10px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.fr:last-child{border-bottom:0}.fr:hover{background:rgba(111,148,255,.07)}
+.fr .fn{font-weight:600;font-size:15px;line-height:1.25}.fr .fn small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.fr .bar{height:12px}.fr b{font:600 22px/1 "Inter Tight",Inter,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.axis{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 3em;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}
+.axis div{display:flex;justify-content:space-between}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--mute);margin-top:10px}.leg i{display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:6px;vertical-align:middle}
+@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "c" "b";gap:22px;padding-top:24px}.lede{font-size:16px}}
+@media(max-width:520px){.fr .hn{display:none}.fr,.axis{grid-template-columns:minmax(0,7.4em) minmax(0,1fr) 2.4em;gap:10px}.fr b{font-size:19px}.card{padding:16px}}
+</style>
+<section class="in hero">
+  <div class="ha">
+    <p class="eye">Grenzjäger · Stand <span id="stand"></span></p>
+    <h1>Wie viel verstehen wir von der Welt? Im Schnitt <b id="idx"></b> von 100.</h1>
+    <p class="lede" id="lede"></p>
+  </div>
+  <div class="hb">
+    <div class="facts" id="facts"></div>
+    <p class="cta"><a class="btn pri" href="#neu">Was ist neu?</a><a class="btn" href="#fragen">Alle Fragen</a><a class="btn" href="#sim">Simulationen</a></p>
+  </div>
+  <div class="card">
+    <div class="ch-h"><h2>Wie weit je Feld</h2><p>Tipp auf ein Feld öffnet seine Fragen</p></div>
+    <div class="cmp scroll" id="cmp" role="group" aria-label="Vergleichsjahr"></div>
+    <div id="fchart"></div>
+    <div class="axis"><span></span><div><span>0</span><span>50</span><span>100</span></div><span></span></div>
+    <div class="leg" id="fleg"></div>
+  </div>
+</section>
+
+<style>
+.sec{padding-top:56px}.sec h2{font-size:clamp(24px,2.6vw,32px);line-height:1.15}.sec .sub{color:var(--mute);max-width:62ch;margin-top:8px!important}
+.tlc{margin-top:20px}.tlc .card{padding:20px 22px 16px}
+.rng{display:flex;gap:6px;flex-wrap:wrap}.rng .chip{min-height:34px;padding:0 12px;font-size:13px}
+.sm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.smc{display:block;padding:12px 12px 8px;border-radius:14px;background:var(--b1);border:1px solid #1c2650;color:var(--ink);text-decoration:none}
+.smc:hover{border-color:var(--l2)}.smc .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.smc .h span{font-weight:600;font-size:14px;line-height:1.25}.smc .h b{font:600 20px/1 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.smc .d{font-size:12px;color:var(--mute);margin-top:2px}
+.smn{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:980px){.sm{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.sm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.claims{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.cl{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:16px;background:var(--b1);border:1px solid rgba(255,174,92,.35);color:var(--ink);text-decoration:none}
+.cl:hover{border-color:var(--amb)}.cl h3{font:600 21px/1.2 "Inter Tight",Inter,sans-serif}.cl p{margin:0;font-size:15px;color:#d3dbf5}
+.cl .cm{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.cl .go{margin-top:auto;font-size:14px;font-weight:600;color:var(--amb)}
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:22px}
+.nw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:16px;border-radius:14px;background:var(--b1);border:1px solid #1c2650;color:var(--ink);text-decoration:none}
+.nw:hover{border-color:var(--l2)}.nw time{grid-row:1/4;font:600 13px/1.3 Inter,sans-serif;color:var(--hot);white-space:nowrap;padding-top:2px}
+.nw b{font-size:15px;line-height:1.3}.nw span{font-size:14px;color:var(--mute);line-height:1.45}.nw .bd{display:flex;flex-wrap:wrap;gap:6px}
+.nwrow{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;font-size:15px}.nwrow b{font:600 26px/1 "Inter Tight",Inter,sans-serif;margin-right:6px;font-variant-numeric:tabular-nums}
+.three{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
+.rk{background:var(--b1);border:1px solid #1c2650;border-radius:16px;padding:18px}
+.rk h3{font:600 19px/1.2 "Inter Tight",Inter,sans-serif}.rk>p{font-size:14px;color:var(--mute);margin:6px 0 12px}
+.rk ol{list-style:none;margin:0;padding:0}
+.rk li a{display:grid;grid-template-columns:minmax(0,1fr) 2.6em;gap:4px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.rk li a:hover{color:#fff}.rk li a span{font-size:14px;line-height:1.3}.rk li a small{display:block;color:var(--mute);font-size:12px}
+.rk li b{font:600 17px/1 "Inter Tight",Inter,sans-serif;text-align:right;font-variant-numeric:tabular-nums}.rk li .bar{grid-column:1/-1;height:6px}
+@media(max-width:1100px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="in sec">
+  <h2>So hat sich unser Verständnis entwickelt</h2>
+  <p class="sub">Gemessen an den heutigen Fragen: Wie viel davon war 1900, 1950, 2000 oder 2020 schon verstanden? Eine Frage, die damals noch niemand stellte, zählt mit 0. Gestrichelt: Prognose bis 2035.</p>
+  <div class="tlc"><div class="card">
+    <div class="ch-h"><h2 style="font-size:19px">Gesamtindex, Schnitt aller Felder</h2><div class="rng" id="rng" role="group" aria-label="Zeitraum"></div></div>
+    <div class="lc" id="ix-c"></div>
+    <details class="tv"><summary>Als Tabelle anzeigen</summary><div class="tw" id="ix-t"></div></details>
+  </div></div>
+  <div class="sm" id="sm"></div>
+  <p class="smn">Kleine Grafiken: gleiche Skala, 0 bis 100 und 1900 bis 2035. Zahl rechts: Verständnis heute.</p>
+</section>
+<section class="in sec">
+  <h2>Neu in diesem Update</h2>
+  <p class="sub" id="nu-sub"></p>
+  <div class="nwrow" id="nu-row"></div>
+  <div class="news" id="nu-news"></div>
+  <p class="cta"><a class="btn pri" href="#neu">Alles Neue ansehen</a></p>
+</section>
+<section class="in sec">
+  <h2>Beansprucht 2026, Prüfung läuft</h2>
+  <p class="sub">Große Probleme, für die 2026 KI-gestützte Beweise veröffentlicht wurden. Maschinell geprüft heißt noch nicht anerkannt: Begutachtung und menschliches Verständnis laufen.</p>
+  <div class="claims" id="claims"></div>
+</section>
+<section class="in sec">
+  <h2>Was sich zuletzt bewegt hat</h2>
+  <p class="sub">Die neuesten Meldungen aus allen Feldern. Ein Tipp öffnet die Frage mit allen Details.</p>
+  <div class="news" id="news"></div>
+</section>
+<section class="in sec" style="padding-bottom:56px">
+  <h2>Ranglisten</h2>
+  <div class="three">
+    <div class="rk"><h3>Größter Fortschritt seit 2020</h3><p>Punkte gewonnen</p><ol id="rk-gain"></ol></div>
+    <div class="rk"><h3>Wo KI am meisten anpacken kann</h3><p>Höchster KI-Hebel</p><ol id="rk-ai"></ol></div>
+    <div class="rk"><h3>Die härtesten Nüsse</h3><p>Geringstes Verständnis heute</p><ol id="rk-low"></ol></div>
+    <div class="rk"><h3>Größte Sprünge bis 2035</h3><p>Prognose minus heute</p><ol id="rk-jump"></ol></div>
+  </div>
+</section>
+</main>
+
+<main id="v-feld" hidden>
+<style>
+.fh{padding-top:20px}.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none;font-size:15px}
+.fchips{margin:6px 0 24px}
+.fg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:end;padding-bottom:24px}
+.fg h1{font-size:clamp(32px,4vw,46px);line-height:1.06}.fg .d{font-size:18px;color:#d3dbf5;margin-top:12px!important;max-width:40em}
+.tile{background:linear-gradient(180deg,#0e1633,#0a1026);border:1px solid #1c2650;border-radius:18px;padding:20px}
+.tile .tt{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.tile .big{font:600 60px/.9 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tile .stg{font:600 22px/1.1 "Inter Tight",Inter,sans-serif;color:var(--ice);text-align:right}.tile .stg small{display:block;font:500 13px/1.3 Inter,sans-serif;color:var(--mute);margin-top:4px}
+.mt{display:grid;gap:12px;margin-top:18px}.mt>div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:14px}
+.mt b{text-align:right;font-variant-numeric:tabular-nums}
+.fv{margin-bottom:8px}
+.qs{padding-top:8px;padding-bottom:40px;margin-top:16px}
+.q{border-bottom:1px solid var(--line);scroll-margin-top:120px}
+.q>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 7.5em 14px;gap:16px;align-items:center;padding:18px 0}
+.q>summary::-webkit-details-marker{display:none}
+.q>summary::after{content:'';width:10px;height:10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-3px,-3px)}
+.q[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.q>summary h3{font:600 19px/1.3 Inter,sans-serif}.q>summary:hover h3{color:#fff}
+.qm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:6px;font-size:13px;color:var(--mute)}
+.qr{text-align:right}.qr b{display:block;font:600 28px/1 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}.qr .bar{margin-top:8px;height:6px}
+.qb{padding:0 0 28px}.qk{font-size:17px;line-height:1.55;color:#d3dbf5;max-width:52em;margin:0 0 18px!important}
+.mtr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.mtr>div{background:var(--b1);border:1px solid #1c2650;border-radius:12px;padding:12px 14px}
+.mtr span{display:block;font-size:13px;color:var(--mute)}.mtr b{display:block;font:600 26px/1.1 "Inter Tight",Inter,sans-serif;margin:2px 0 8px;font-variant-numeric:tabular-nums}
+.qv{background:var(--b1);border:1px solid #1c2650;border-radius:12px;padding:12px 14px 8px;margin-bottom:24px}
+.qv .ch-h{margin-bottom:2px}.qv .ch-h h4{margin:0;font:600 15px/1.3 Inter,sans-serif;color:var(--mute)}.qv .ch-h p{font-size:13px}
+.qg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px}
+.qg h4{font:600 15px/1.3 Inter,sans-serif;color:var(--mute);margin:0 0 10px}
+.qg section{margin-bottom:22px}
+.th{display:grid;gap:12px}.th .tn{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15px}
+.th .tn span{font-weight:500;font-size:13px;color:var(--ice);white-space:nowrap}.th .bar{margin:6px 0 4px;height:6px}.th .bar .u{background:var(--l2)}
+.th p{margin:0;font-size:14px;color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps::before{content:'';position:absolute;left:7px;top:12px;bottom:12px;width:2px;background:rgba(150,175,255,.22)}
+.steps li{position:relative;display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 0;font-size:15px}
+.steps i{width:16px;height:16px;border-radius:50%;z-index:1;box-shadow:0 0 0 3px var(--b0)}
+.steps .d2 i{background:var(--cob)}.steps .d1 i{background:var(--b0);border:2px solid var(--ice)}.steps .d0 i{background:var(--b0);border:2px dashed var(--l2)}
+.steps .d0{color:var(--mute)}.steps em{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap}.steps .d1 em{color:var(--ice)}
+.sp{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:13px;color:var(--mute)}.sp .bar{flex:1;height:6px}
+.tl{list-style:none;margin:0;padding:0}.tl li{padding:0 0 12px 14px;border-left:2px solid var(--line);font-size:15px}
+.tl li.nn{border-left-color:var(--hot)}
+.tl .tm{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--hot);font-weight:600;margin-bottom:2px}
+.kib{background:rgba(120,213,255,.07);border:1px solid rgba(120,213,255,.3);border-radius:12px;padding:14px 16px;font-size:15px}
+.kib h4{color:var(--ice)!important}
+.simb{background:rgba(70,224,166,.06);border:1px solid rgba(70,224,166,.32);border-radius:12px;padding:14px 16px;font-size:15px}
+.simb h4{color:var(--grn)!important}.simb a{display:inline-flex;min-height:40px;align-items:center;font-weight:600;color:var(--grn)}
+.src{list-style:none;margin:0;padding:0;font-size:14px}.src li{padding:4px 0}.src a{color:var(--src);word-break:break-word}
+.rl{display:inline-flex;margin-top:8px}
+.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:20px 0 48px}
+.pn a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none}
+@media(max-width:900px){.fg,.qg{grid-template-columns:minmax(0,1fr)}.fg{gap:20px}}
+@media(max-width:560px){.q>summary{grid-template-columns:minmax(0,1fr) 3.6em 12px;gap:10px}.qr .bar{display:none}.qr b{font-size:24px}.mtr{grid-template-columns:minmax(0,1fr)}.mtr>div{display:grid;grid-template-columns:7.5em 2.6em minmax(0,1fr);align-items:center;gap:10px}.mtr b{margin:0;font-size:20px}.tile .big{font-size:50px}}
+</style>
+<div id="feld"></div>
+</main>
+
+<main id="v-neu" hidden>
+<style>
+.nu{padding-top:32px;padding-bottom:56px}.nu h1{font-size:clamp(30px,3.6vw,42px)}
+.nu .lead{font-size:17px;color:#d3dbf5;max-width:48em}
+.nst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.nst>div{background:var(--b1);border:1px solid #1c2650;border-radius:14px;padding:14px 16px}
+.nst b{display:block;font:600 32px/1 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}.nst span{font-size:14px;color:var(--mute)}
+.nu h2{font-size:24px;margin:28px 0 4px}
+.nqg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.nq{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:14px;background:var(--b1);border:1px solid #1c2650;color:var(--ink);text-decoration:none}
+.nq:hover{border-color:var(--l2)}.nq .m{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.nq h3{font:600 18px/1.25 "Inter Tight",Inter,sans-serif}.nq p{margin:0;font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nq .s{display:grid;grid-template-columns:minmax(0,1fr) 2.2em;gap:10px;align-items:center;margin-top:auto}.nq .s b{font:600 18px/1 "Inter Tight",Inter,sans-serif;text-align:right}
+.nl{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.nl a{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 16px;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.nl a:hover{background:rgba(111,148,255,.06)}.nl time{font-weight:600;font-size:14px;color:var(--hot)}
+.nl .bd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px;font-size:13px;color:var(--mute)}
+.nl b{display:block;font-size:15px}.nl span.x{display:block;font-size:15px;color:#c5cfee;margin-top:2px}
+.pnote{font-size:14px;color:var(--mute);max-width:62ch}
+@media(max-width:700px){.nst{grid-template-columns:repeat(2,minmax(0,1fr))}.nl a{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="in nu">
+  <p class="eye" id="nu-eye"></p>
+  <h1>Was mit diesem Update dazukam</h1>
+  <p class="lead">Hier steht nur, was neu auf der Seite ist: neue Fragen und Meldungen, die bei der letzten Recherche gefunden wurden. Jede Meldung trägt ein Etikett, wie belastbar sie ist.</p>
+  <p class="pnote"><span class="pb p0">Fachjournal</span> begutachtet erschienen · <span class="pb p1">Vorab</span> noch nicht begutachtet: Preprint, Vortrag oder Firmenangabe · <span class="pb">Meldung</span> Pressemitteilung oder Bericht, Begutachtung nicht geprüft</p>
+  <p class="pnote" id="nu-what" style="max-width:62em;color:#c5cfee"></p>
+  <div class="nst" id="nu-st"></div>
+  <div class="scroll" id="nu-f" role="group" aria-label="Filter"></div>
+  <div id="nu-l"></div>
+</section>
+</main>
+
+<main id="v-fragen" hidden>
+<style>
+.fq{padding-top:32px;padding-bottom:48px}.fq h1{font-size:clamp(30px,3.6vw,42px)}
+.ctl{display:grid;gap:10px;margin:18px 0 8px}
+.ctl .r{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#fq-s{flex:1 1 240px;max-width:420px;height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--l2);background:var(--b1);font-size:16px}
+.sel{height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--l2);background:var(--b1);font-size:15px}
+.sel option{background:var(--b1)}
+#fq-n{font-size:14px;color:var(--mute)}
+.ql{margin-top:14px;border-top:1px solid var(--line)}
+.qi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,12em) 3em 3.2em;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.qi:hover{background:rgba(111,148,255,.06)}.qi .t{font-weight:600;font-size:16px;line-height:1.3}
+.qi .m{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:4px;font-size:13px;color:var(--mute)}
+.qi b{font:600 20px/1 "Inter Tight",Inter,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.qi .k{text-align:right;font-size:14px;color:var(--ice);font-variant-numeric:tabular-nums}.qi .k small{display:block;font-size:11px;color:var(--mute)}
+.qh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,12em) 3em 3.2em;gap:14px;padding:10px 4px 6px;font-size:12px;color:var(--mute)}.qh span:nth-child(n+3){text-align:right}
+@media(max-width:700px){.qi,.qh{grid-template-columns:minmax(0,1fr) 2.6em 2.8em}.qi .bar,.qh span:nth-child(2){display:none}}
+</style>
+<section class="in fq">
+  <p class="eye">Alle Fragen</p>
+  <h1>Das ganze Scoreboard</h1>
+  <div class="ctl">
+    <div class="r"><input id="fq-s" type="search" placeholder="Suchen, z. B. Zelle, Primzahl, Narkose" aria-label="Fragen durchsuchen">
+      <select id="fq-f" class="sel" aria-label="Feld"></select>
+      <select id="fq-o" class="sel" aria-label="Sortierung"><option value="u">Sortieren: Verständnis</option><option value="d">Sortieren: Fortschritt seit 2020</option><option value="ai">Sortieren: KI-Hebel</option><option value="j">Sortieren: Sprung bis 2035</option><option value="n">Sortieren: Neueste Meldung</option><option value="t">Sortieren: A–Z</option></select></div>
+    <div class="r scroll" id="fq-st"></div>
+  </div>
+  <p id="fq-n"></p>
+  <div class="qh"><span>Frage</span><span>Heute · Prognose 2035</span><span>Score</span><span>KI</span></div>
+  <div class="ql" id="fq-l"></div>
+</section>
+</main>
+
+<main id="v-angreifen" hidden>
+<style>
+.ag{padding-top:32px;padding-bottom:56px}.ag h1{font-size:clamp(30px,3.6vw,42px)}
+.ag .lead{font-size:17px;color:#d3dbf5;max-width:52em}
+.subt{display:flex;gap:8px;margin:22px 0 6px}
+.agk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.agk>div{background:var(--b1);border:1px solid #1c2650;border-radius:14px;padding:14px 16px}
+.agk b{display:block;font:600 26px/1.1 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.agk span{font-size:14px;color:var(--mute)}
+.ag h2{font-size:24px;margin:30px 0 4px}.ag .sub{color:var(--mute);margin:0;max-width:62ch}
+.agl{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.agl>li{border-bottom:1px solid var(--line)}
+.agl a{display:grid;grid-template-columns:minmax(0,1fr) 13.5em 4.6em;gap:6px 16px;align-items:center;padding:14px 6px;margin:0 -6px;border-radius:10px;color:var(--ink);text-decoration:none}
+.agl a:hover{background:rgba(111,148,255,.07)}
+.agl .nm{font-weight:600;font-size:16px;line-height:1.25}
+.agl .nm small{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:3px}
+.agl .co{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.agl .co b{white-space:nowrap}
+.agl .co b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.agl .sc{text-align:right}.agl .sc b{font:600 20px/1 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.agl .sc span{display:block;font-size:12px;color:var(--mute);margin-top:3px}
+.kt{display:inline-flex;align-items:center;gap:5px;font:600 12px/1.2 Inter,sans-serif;padding:4px 8px;border-radius:999px;box-shadow:inset 0 0 0 1px currentColor;white-space:nowrap}
+.k-r{color:var(--grn)}.k-rd{color:var(--ice)}.k-l{color:var(--amb)}.k-g{color:#c6a0ff}
+.ktab{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;white-space:normal}
+.ktab th,.ktab td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ktab td.n,.ktab th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ktab thead th{color:var(--mute);font-weight:500;font-size:13px}
+.zg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:16px}
+.zc{background:var(--b1);border:1px solid #1c2650;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.zc .zh{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.zc h3{font:600 20px/1.2 "Inter Tight",Inter,sans-serif}
+.zc p{margin:0;font-size:15px;color:#c5cfee}
+.zc h4{margin:4px 0 0;font:600 13px/1.3 Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.zc ul{margin:0;padding-left:18px;font-size:14px}.zc li{margin:3px 0}
+.zc .zq{display:flex;flex-wrap:wrap;gap:6px}
+.zs{display:inline-flex;align-items:center;gap:6px;font:600 12px Inter,sans-serif;white-space:nowrap}
+.zs i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.z0{color:var(--mute)}.z1{color:var(--cob)}.z2{color:var(--amb)}.z3{color:var(--grn)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.gl a{display:block;padding:14px 16px;border-radius:14px;background:var(--b1);border:1px solid #1c2650;color:var(--ink);text-decoration:none}
+.gl a:hover{border-color:var(--l2)}
+.gl b{display:block;font-size:16px;line-height:1.25}.gl a>span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.sp4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.sp4>div{background:var(--b1);border:1px solid #1c2650;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.sp4 b{font:600 18px/1.2 "Inter Tight",Inter,sans-serif}.sp4 small{font-size:13px;color:var(--mute)}
+.sp4 p{margin:0;font-size:14px;color:#c5cfee}.sp4 .src{margin:4px 0 0;padding-left:16px;font-size:12px}
+.zc.bl{border-color:rgba(255,174,92,.35)}
+.zc .why{background:rgba(255,174,92,.08);border-radius:10px;padding:10px 12px;font-size:14px;color:#ffd9b0}
+.eg{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.eg li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 16px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.eg time{font-weight:600;font-size:14px;color:var(--mute)}.eg b{display:block}.eg p{margin:4px 0 0;font-size:15px;color:#c5cfee}
+.empty{margin-top:14px;padding:16px;border:1px dashed var(--l2);border-radius:14px;color:var(--mute);font-size:15px;max-width:62em}
+@media(max-width:980px){.sp4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sp4{grid-template-columns:minmax(0,1fr)}.eg li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.agk{grid-template-columns:repeat(2,minmax(0,1fr))}.agl a{grid-template-columns:minmax(0,1fr) 4.6em}.agl .co{grid-column:1/-1}}
+@media(max-width:700px){
+ .ktab thead{display:none}
+ .ktab tr{display:grid;grid-template-columns:minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--line)}
+ .ktab td{border:0;padding:3px 0;text-align:left!important}
+ .ktab td[data-l]::before{content:attr(data-l) ": ";color:var(--mute);font-size:13px}
+ .ag .tw{overflow-x:visible}
+}
+</style>
+<section class="in ag">
+  <p class="eye">Angreifen · Stand <span class="st2"></span></p>
+  <h1 id="ag-h1">Was lässt sich jetzt anpacken?</h1>
+  <p class="lead" id="ag-lead"></p>
+  <nav class="subt scroll" aria-label="Unterseiten">
+    <a class="chip" href="#angreifen" id="sub-a">Jetzt angreifbar</a>
+    <a class="chip" href="#zukunft" id="sub-z">Zukunftstechnologien</a>
+  </nav>
+
+  <div id="ag-jetzt">
+    <div class="agk" id="ag-kpi"></div>
+    <h2>Fragen, bei denen sich ein Rechenangriff lohnt</h2>
+    <p class="sub">Sortiert nach KI-Hebel. Dabei sind nur Fragen, bei denen die nächste Hürde Rechenarbeit ist und nicht ein neues Experiment. Rechts steht, was ein ernsthafter Rechenangriff heute ungefähr kostet.</p>
+    <ul class="agl" id="ag-list"></ul>
+    <h2>Was so ein Angriff kostet</h2>
+    <p class="sub">Grobe Größenordnungen für die reine Rechenzeit, nicht für Personal oder Labor. Epoch AI misst, dass eine bestimmte KI-Leistung jedes Jahr etwa 13-mal billiger wird. Daraus ergeben sich die Spalten links und rechts: eine Frage, die heute 10.000 Euro Rechenzeit kostet, hätte vor einem Jahr rund 130.000 gekostet und sollte in einem Jahr für etwa 800 Euro zu haben sein.</p>
+    <div class="tw"><table class="ktab"><thead><tr><th>Was die Frage braucht</th><th class="n">vor einem Jahr</th><th class="n">heute</th><th class="n">in einem Jahr</th><th class="n">Fragen</th></tr></thead><tbody id="ag-kosten"></tbody></table></div>
+    <p class="sub" style="margin-top:10px">Bei Fragen mit Labor- oder Großgerätebedarf sagt die Rechenzeit wenig: Dort kostet der Versuch selbst ein Vielfaches und wird nicht billiger. Quelle für den Preisverfall: <a href="https://epoch.ai/publications/the-plunging-price-of-thought">Epoch AI, The Plunging Price of Thought</a>.</p>
+    <h2>Schon erledigt</h2>
+    <p class="sub">Fragen, die als gelöst gelten oder bei denen eine Lösung vorliegt und gerade geprüft wird.</p>
+    <div class="gl" id="ag-done"></div>
+    <h2>Eigene Funde</h2>
+    <p class="sub">Bei jedem täglichen Update nimmt sich Claude zwei bis drei Fragen aus der Liste oben vor und schaut selbst nach: Ist der offene Schritt inzwischen erledigt? Gibt es Vorarbeiten, die noch niemand zusammengeführt hat? Hier steht, was dabei herauskam, auch wenn es nichts war.</p>
+    <div id="ag-eigen"></div>
+  </div>
+
+  <div id="ag-zukunft" hidden>
+    <h2>So lief es bisher</h2>
+    <p class="sub">Schlüsseltechniken entstehen oft für ein Ziel, das mit dem Alltag nichts zu tun hat, und machen danach alle reicher. Wie ein Traktor: Er nimmt niemandem das Essen weg, er ernährt mehr Menschen.</p>
+    <div class="sp4" id="sp-list"></div>
+    <h2>Techniken, die das nächste GPS sein könnten</h2>
+    <p class="sub">GPS wurde für die Raumfahrt und das Militär entwickelt und steckt heute in jedem Handy, jedem Mähdrescher und jedem Stromnetz. Hier stehen Techniken, die diesen Weg vor sich haben könnten: was sie brächten, woran es hakt und welche offenen Fragen der Wissensgrenze dahinterstehen.</p>
+    <div class="zg" id="zt-list"></div>
+    <h2>Blindspots: was uns fehlt, ohne dass wir es merken</h2>
+    <p class="sub">GPS stand vor 1970 auf keiner Wunschliste, weil niemand wusste, dass man es vermissen würde. Diese Kandidaten haben dasselbe Muster: Der Ernstfall ist selten oder unsichtbar, deshalb fragt kaum jemand danach. Wer eine weitere Lücke sieht, kann sie beim nächsten Update ergänzen lassen.</p>
+    <div class="zg" id="bl-list"></div>
+  </div>
+</section>
+</main>
+
+<main id="v-sim" hidden>
+<style>
+.si{padding-top:32px;padding-bottom:56px}.si h1{font-size:clamp(30px,3.6vw,42px)}.si .lead{font-size:17px;color:#d3dbf5;max-width:48em}
+.sx{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:28px;align-items:start;margin-top:28px;padding:22px;border-radius:18px;background:linear-gradient(180deg,#0e1633,#0a1026);border:1px solid #1c2650;scroll-margin-top:124px}
+#ph-cv{image-rendering:pixelated}
+.sx h2{font-size:24px;line-height:1.2}.sx .q2{font-size:14px;margin:4px 0 10px!important}.sx p{font-size:15px;color:#d3dbf5}
+.cv{position:relative;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#060a1a;border:1px solid #1c2650;touch-action:none}
+.cv canvas{width:100%;height:100%;display:block;cursor:crosshair}
+.cv .ov{position:absolute;left:10px;bottom:10px;font-size:12px;color:var(--ink);background:rgba(5,8,20,.75);padding:4px 8px;border-radius:6px;pointer-events:none}
+.ctr{display:grid;gap:12px;margin-top:14px}
+.ctr .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctr .chip{min-height:38px;font-size:13px;padding:0 12px}
+.sl{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;color:var(--mute)}
+.sl input{width:100%;accent-color:var(--ice);min-height:32px}.sl output{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.meter{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;color:var(--mute)}.meter b{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.cz{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cz input{width:9em;height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--l2);background:var(--b1);font-size:16px}
+.cst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.cst div{background:var(--b1);border:1px solid #1c2650;border-radius:10px;padding:10px 12px}.cst b{display:block;font:600 20px/1.1 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}.cst span{font-size:12px;color:var(--mute)}
+.ccv{background:#060a1a;border:1px solid #1c2650;border-radius:12px;padding:10px 12px 6px}
+.idl{margin-top:44px}.idl h2{font-size:26px}
+.idr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 20px;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.idr:hover{background:rgba(111,148,255,.06)}.idr b{font-size:15px;line-height:1.3}.idr small{display:block;color:var(--mute);font-size:12px;margin-top:2px}.idr span{font-size:14px;color:#c5cfee}
+.play{color:var(--grn);font-weight:600}
+@media(max-width:900px){.sx{grid-template-columns:minmax(0,1fr);padding:16px}.idr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="in si">
+  <p class="eye">Simulationen</p>
+  <h1>Selbst ausprobieren</h1>
+  <p class="lead">Drei kleine Modelle zum Spielen, jeweils zu einer offenen Frage. Darunter steht zu jeder Frage eine Idee, welche Simulation beim Verstehen helfen würde.</p>
+
+  <article class="sx" id="sim-muster">
+    <div><div class="cv"><canvas id="gs-cv" width="128" height="128" aria-label="Simulation Musterbildung"></canvas><span class="ov" id="gs-ov"></span></div></div>
+    <div>
+      <h2>Wie entstehen Flecken und Streifen?</h2>
+      <p class="q2"><a href="#q-morphogenese">Zur Frage: Woher weiß eine Zelle, was sie werden soll?</a></p>
+      <p>Zwei Stoffe: Einer wird verbraucht und breitet sich schnell aus, der andere vermehrt sich auf Kosten des ersten und wandert langsam. Aus fast gleichmäßigem Anfang entstehen von selbst Muster. Alan Turing schlug 1952 vor, dass so Fell, Finger und Organe ihr Muster bekommen.</p>
+      <div class="ctr">
+        <div class="row" id="gs-pre"></div>
+        <div class="sl"><label for="gs-f">Nachschub</label><input id="gs-f" type="range" min="0.010" max="0.090" step="0.0005"><output id="gs-fo"></output></div>
+        <div class="sl"><label for="gs-k">Abbau</label><input id="gs-k" type="range" min="0.045" max="0.070" step="0.0005"><output id="gs-ko"></output></div>
+        <div class="row"><button class="btn" type="button" id="gs-pp">Pause</button><button class="btn" type="button" id="gs-rs">Neu starten</button></div>
+        <p class="mute" style="font-size:13px;margin:0">Auf das Bild tippen oder ziehen setzt neue Keime.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="sx" id="sim-tropfen">
+    <div><div class="cv"><canvas id="ph-cv" width="96" height="96" aria-label="Simulation Phasentrennung"></canvas><span class="ov" id="ph-ov"></span></div></div>
+    <div>
+      <h2>Wie bilden sich Tröpfchen in der Zelle?</h2>
+      <p class="q2"><a href="#q-kondensate">Zur Frage: Wie ordnen Tröpfchen ohne Hülle das Innere der Zelle?</a></p>
+      <p>Helle Teilchen ziehen sich leicht an und tauschen ständig zufällig Plätze. Bei Wärme gewinnt das Zittern und alles bleibt gemischt. Kühlt es ab, gewinnt die Anziehung und es entstehen Tröpfchen, die langsam wachsen. So erklärt die klassische Physik Kondensate. Echte Zellen steuern das zusätzlich mit Energie, das fehlt in diesem Modell.</p>
+      <div class="ctr">
+        <div class="row" id="ph-pre"></div>
+        <div class="sl"><label for="ph-t">Temperatur</label><input id="ph-t" type="range" min="0.8" max="4" step="0.05"><output id="ph-to"></output></div>
+        <div class="sl"><label for="ph-d">Teilchenanteil</label><input id="ph-d" type="range" min="0.1" max="0.5" step="0.01"><output id="ph-do"></output></div>
+        <div class="meter"><span>Entmischung</span><div class="bar"><i class="u" id="ph-m" style="width:0%"></i></div><b id="ph-mo">0 %</b></div>
+        <div class="row"><button class="btn" type="button" id="ph-pp">Pause</button><button class="btn" type="button" id="ph-rs">Neu mischen</button></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="sx" id="sim-collatz">
+    <div>
+      <div class="ccv"><div class="lc" id="cz-c"></div></div>
+      <div class="row" style="display:flex;gap:8px;margin-top:10px"><button class="chip" type="button" id="cz-log" aria-pressed="true">Logarithmische Achse</button></div>
+    </div>
+    <div>
+      <h2>Landet jede Zahl bei 1?</h2>
+      <p class="q2"><a href="#q-collatz">Zur Frage: Collatz-Vermutung</a></p>
+      <p>Gerade Zahl halbieren, ungerade Zahl mal drei plus eins. Bisher landete jede getestete Zahl irgendwann bei 1, aber bewiesen ist das nicht. Manche Startzahlen fliegen erst weit hinauf.</p>
+      <div class="cz"><input id="cz-n" type="number" inputmode="numeric" min="1" max="999999999" aria-label="Startzahl"><button class="btn pri" type="button" id="cz-go">Starten</button><button class="btn" type="button" id="cz-r">Zufallszahl</button></div>
+      <div class="cst" id="cz-st"></div>
+      <p style="font-size:14px;margin:0 0 6px" class="mute">Rekordhalter bis 100.000 (jede Zahl braucht mehr Schritte als alle kleineren):</p>
+      <div class="row scroll" id="cz-rec" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    </div>
+  </article>
+
+  <section class="idl" id="sim-ideen">
+    <h2>Simulationsideen zu allen Fragen</h2>
+    <p class="sub mute" style="max-width:62ch">Was man bauen könnte, um eine Frage besser zu verstehen. <span class="play">Spielbar</span> heißt: oben schon umgesetzt.</p>
+    <div class="scroll" id="id-f" style="margin:14px 0 6px"></div>
+    <div id="id-l" style="border-top:1px solid var(--line)"></div>
+  </section>
+</section>
+</main>
+
+<main id="v-raetsel" hidden>
+<style>
+.ra{padding-top:32px;padding-bottom:48px}.ra h1{font-size:clamp(30px,3.6vw,42px)}
+.ra .lead{font-size:17px;color:#d3dbf5;max-width:46em}
+.rst{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 18px;font-size:15px}.rst b{font:600 22px/1 "Inter Tight",Inter,sans-serif;margin-right:4px}
+.rq>summary{grid-template-columns:minmax(0,1fr) auto 14px}
+.rq .rp{font-size:13px;color:var(--mute);margin-top:4px}
+.rofq{font:600 18px/1.35 "Inter Tight",Inter,sans-serif;color:var(--amb);margin:0 0 14px!important}
+</style>
+<section class="in ra">
+  <p class="eye">Rätsel-Atlas · eingebunden</p>
+  <h1>Ungelöste Rätsel der Erde</h1>
+  <p class="lead">Megalithen, rätselhafte Objekte, geologische Phänomene, verschollene Schiffe und verlorene Städte. Jeder Fall mit Vorgeschichte, Theorien, neuester Forschung und offenen Punkten. Die ausführliche Fassung mit Weltkarte gibt es im <a href="https://claude.ai/artifact/4Hmf3ZQVu3u5X2ujzXn9bp">Rätsel-Atlas</a>.</p>
+  <div class="rst" id="r-st"></div>
+  <div class="scroll" id="r-cat"></div>
+  <div id="r-l" style="margin-top:12px;border-top:1px solid var(--line)"></div>
+</section>
+</main>
+
+<main id="v-ki" hidden>
+<style>
+.ki{padding-top:32px;padding-bottom:12px}.ki h1{font-size:clamp(30px,3.6vw,42px)}.ki p{max-width:68ch;color:var(--mute);margin:10px 0 0}
+#ki-embed{margin:0 auto 40px;max-width:1400px}
+#ki-embed>a{display:block;padding:20px;color:var(--ice)}
+</style>
+<div class="in ki"><h1>KI-Lagebild</h1><p>Wie weit sind die KI-Modelle auf dem Weg zur Superintelligenz? Score, Stufen, Preise und Folgen für die Arbeit. Wird jeden Montag aktualisiert und läuft hier live mit.</p></div>
+<section id="ki-embed" title="FrontierWatch KI-Lagebild"><a href="https://claude.ai/artifact/BMzannDi7CfgH6E21yvpFg">KI-Lagebild öffnen</a></section>
+</main>
+
+<main id="v-methode" hidden>
+<style>
+.me{padding-top:32px;padding-bottom:56px}.me h1{font-size:clamp(30px,3.6vw,42px)}
+.me .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:24px}
+.me h2{font-size:22px;margin:0 0 10px}.me section{margin-bottom:30px}.me p,.me li{font-size:16px;color:#d3dbf5}
+.lad{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lad li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.lad b{font:600 17px/1.2 "Inter Tight",Inter,sans-serif;color:var(--ice);font-variant-numeric:tabular-nums}.lad span b{color:var(--ink);font-family:Inter,sans-serif;font-size:16px}
+.dl3{display:grid;gap:12px}.dl3 div{background:var(--b1);border:1px solid #1c2650;border-radius:12px;padding:14px 16px}
+.dl3 h3{font-size:16px;margin-bottom:4px}.dl3 p{margin:0;font-size:15px}
+.log{list-style:none;margin:0;padding:0}.log li{padding:10px 0;border-bottom:1px solid var(--line)}.log time{display:block;font-size:13px;color:var(--hot);font-weight:600}
+@media(max-width:900px){.me .cols{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+<section class="in me">
+  <p class="eye">Methode &amp; Updates</p>
+  <h1>Wie die Zahlen entstehen</h1>
+  <div class="cols">
+    <div>
+      <section><h2>Die Stufen</h2>
+        <ol class="lad">
+          <li><b>0–19</b><span><b>Rätsel.</b> Phänomen bekannt, Ursache praktisch unbekannt.</span></li>
+          <li><b>20–39</b><span><b>Vermessen.</b> Gut beobachtet, mehrere Erklärungen ohne Entscheidung.</span></li>
+          <li><b>40–59</b><span><b>Theorien im Test.</b> Konkrete Hypothesen werden gezielt geprüft.</span></li>
+          <li><b>60–79</b><span><b>Mechanismus bekannt.</b> Grundprinzip verstanden, Details offen.</span></li>
+          <li><b>80–94</b><span><b>Fast gelöst.</b> Lösung liegt vor oder ist in Prüfung.</span></li>
+          <li><b>95–100</b><span><b>Gelöst.</b> Allgemein anerkannt.</span></li>
+        </ol>
+      </section>
+      <section><h2>Die Zahlen je Frage</h2>
+        <div class="dl3">
+          <div><h3>Verständnis heute</h3><p>Wie vollständig die Frage heute beantwortet ist, von 0 bis 100.</p></div>
+          <div><h3>Verlauf seit 1900</h3><p>Rückblickende Schätzung für 1900, 1950, 1980, 2000, 2010, 2020 und 2024, abgeleitet aus den Meilensteinen. Gab es die Frage damals noch nicht, fehlt der Punkt in ihrer Grafik und zählt im Gesamtindex mit 0.</p></div>
+          <div><h3>Prognose 2035</h3><p>Wo wir realistisch in zehn Jahren stehen könnten, wenn laufende Experimente und KI-Werkzeuge liefern, was sie versprechen.</p></div>
+          <div><h3>KI-Hebel</h3><p>Wie stark KI die Lösung beschleunigen kann: hoch, wo Ergebnisse maschinell prüfbar sind oder riesige Datenmengen vorliegen, niedrig, wo es an Experimenten oder Begriffen hängt.</p></div>
+        </div>
+      </section>
+    </div>
+    <div>
+      <section><h2>Status und Etiketten</h2>
+        <p><span class="sb s-off"><i></i>Offen</span> kaum Bewegung · <span class="sb s-prog"><i></i>Fortschritt</span> messbare Schritte · <span class="sb s-claim"><i></i>Lösung beansprucht</span> veröffentlicht, Prüfung läuft · <span class="sb s-done"><i></i>Gelöst</span> anerkannt</p>
+        <p><span class="nb">Neu</span> kam mit dem letzten Update dazu. <span class="pb p0">Fachjournal</span> begutachtet erschienen, <span class="pb p1">Vorab</span> noch nicht begutachtet, <span class="pb">Meldung</span> Pressemitteilung oder Bericht.</p>
+      </section>
+      <section><h2>Kosten und „jetzt angreifbar“</h2>
+        <p>Jede Frage bekommt eine von vier Klassen, je nachdem, was die nächste Hürde ist: reines Rechnen, Rechnen auf vorhandenen Daten, neue Experimente oder ein Großgerät. Die Klasse ist eine Einschätzung, keine Messung.</p>
+        <p>Als „jetzt angreifbar“ gilt eine Frage, wenn die nächste Hürde Rechenarbeit ist, der KI-Hebel mindestens 70 beträgt, die Frage nicht als gelöst gilt und ein offener Schritt benannt ist.</p>
+        <p>Die Kostenspannen sind Größenordnungen für reine Rechenzeit, ohne Personal, Geräte und Daten. Für die Spalten „vor einem Jahr“ und „in einem Jahr“ wird der von <a href="https://epoch.ai/publications/the-plunging-price-of-thought">Epoch AI</a> gemessene Preisverfall von rund Faktor 13 pro Jahr angewendet. Das gilt für eine gleichbleibende Leistung, nicht für die Spitze: Die teuersten Modelle werden eher teurer.</p>
+        <p>Unter „Zuletzt dabei“ stehen die Einrichtungen aus den Quellen der Frage. Das ist keine vollständige Liste aller Gruppen, die daran arbeiten.</p>
+      </section>
+      <section><h2>Zukunftstechnologien</h2>
+        <p>Der Untertab sammelt Techniken, die den Weg von GPS vor sich haben könnten: aus der Forschung in den Alltag. Je Technik stehen der Stand, was sie brächte, woran es hakt und welche offenen Fragen dieser Seite dahinterstehen. Davor stehen vier Beispiele, wie Schlüsseltechniken bisher entstanden sind. Der Abschnitt „Blindspots“ sammelt Kandidaten nach einem Muster: Der Ernstfall ist selten oder unsichtbar, deshalb fragt kaum jemand danach. Die Liste ist bewusst unvollständig.</p>
+      </section>
+      <section><h2>Eigene Funde</h2>
+        <p>Die tägliche Aktualisierung sammelt nicht nur Nachrichten. Bei zwei bis drei angreifbaren Fragen prüft sie selbst, ob der offene Schritt erledigt ist oder ob verstreute Vorarbeiten zusammenpassen. Jeder Versuch steht im Bereich „Eigene Funde“, mit Ergebnis: Teilantwort, Lücke gefunden oder nichts Neues. Das ist Recherche mit KI, keine begutachtete Forschung.</p>
+      </section>
+      <section><h2>Grenzen</h2>
+        <p>Alle Werte sind Einschätzungen aus den verlinkten Quellen, keine Messung. Der Verlauf ist eine nachträgliche Schätzung. Bei den 2026 beanspruchten Beweisen ist der Stand vorläufig. Wo eine Quelle fehlt, ist die Aussage Lehrbuchwissen.</p>
+      </section>
+      <section><h2>Aktualisierung</h2>
+        <p>Eine geplante Aufgabe recherchiert regelmäßig neue Studien je Frage, sucht weitere offene Punkte, passt Scores und Verlauf an, markiert Neues und hält im Log fest, was sich geändert hat.</p>
+        <ul class="log" id="log"></ul>
+      </section>
+      <section><h2>Grenzjäger: Wissenschaft und KI auf einer Seite</h2>
+        <p>Grenzjäger vereint die frühere Wissensgrenze und das <a href="#ki">KI-Lagebild</a> (früher FrontierWatch): dort, wie weit KI ist, hier, was sie damit lösen kann.</p>
+      </section>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="data/fragen.js"></script>
+<script src="data/raetsel.js"></script>
+<script>
+{
+const FW=window.FW||{fields:[],q:[],log:[],stand:""};
+const R=window.RAETSEL||[];
+const V=FW.version||1;
+const YRS=FW.yrs||[1900,1950,1980,2000,2010,2020,2024];
+const NOW=FW.now||2026,FUT=2035;
+const $=s=>document.querySelector(s);
+const MON=["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sept.","Okt.","Nov.","Dez."];
+const fd=d=>{const p=String(d).split("-");return p[1]?MON[+p[1]-1]+" "+p[0]:p[0];};
+const ST={off:"Offen",prog:"Fortschritt",claim:"Lösung beansprucht",done:"Gelöst"};
+const sb=s=>`<span class="sb s-${s}"><i></i>${ST[s]}</span>`;
+const STG=[[95,"Gelöst"],[80,"Fast gelöst"],[60,"Mechanismus bekannt"],[40,"Theorien im Test"],[20,"Vermessen"],[0,"Rätsel"]];
+const stage=v=>STG.find(x=>v>=x[0])[1];
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const r0=v=>Math.round(v);
+const sg=v=>(v>=0?"+":"−")+Math.abs(r0(v));
+const bar=(u,z,cls,ex)=>`<div class="bar ${cls||""}">${z!=null?`<i class="z" style="width:${z}%"></i>`:""}<i class="u" style="width:${Math.max(u,1)}%"></i>${ex||""}</div>`;
+const isN=x=>x[2]===V;
+const NB=`<span class="nb">Neu</span>`;
+const pb=n=>n[3]===0?`<span class="pb p0">Fachjournal</span>`:n[3]===1?`<span class="pb p1">Vorab</span>`:`<span class="pb">Meldung</span>`;
+const FI={};FW.fields.forEach(f=>FI[f.id]=f);
+const QS=FW.q;
+const byF=id=>QS.filter(q=>q.f===id);
+const hv=(q,i)=>q.h&&q.h[i]!=null?q.h[i]:0;
+const I2000=YRS.indexOf(2000),I2020=YRS.indexOf(2020);
+const gain=(q,i)=>q.u-hv(q,i);
+const fs=FW.fields.map(f=>{const L=byF(f.id);return {...f,n:L.length,u:avg(L.map(q=>q.u)),z:avg(L.map(q=>q.z)),ai:avg(L.map(q=>q.ai)),h:YRS.map((y,i)=>avg(L.map(q=>hv(q,i))))};});
+const IDX=avg(fs.map(f=>f.u)),IDX35=avg(fs.map(f=>f.z));
+const IH=YRS.map((y,i)=>avg(fs.map(f=>f.h[i])));
+const done=q=>q.st.filter(s=>s[1]===2).length;
+const lastN=q=>q.n.length?q.n.map(x=>x[0]).sort().pop():"";
+const isNewQ=q=>q.v===V;
+const NW=[];QS.forEach(q=>q.n.forEach(n=>NW.push({q,d:n[0],x:n[1],n})));
+NW.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
+const NEWQ=QS.filter(isNewQ),NEWN=NW.filter(o=>isN(o.n));
+const PLAY={morphogenese:"sim-muster",kondensate:"sim-tropfen",collatz:"sim-collatz"};
+let ls={};try{ls=JSON.parse(localStorage.getItem("fw-wg2")||"{}")||{};}catch(e){}
+const save=()=>{try{localStorage.setItem("fw-wg2",JSON.stringify(ls));}catch(e){}};
+
+/* ---------- Liniengrafik ---------- */
+function lc(el,c){
+ const draw=()=>{
+  const W=Math.max(c.mini?60:220,el.clientWidth);el._w=el.clientWidth;
+  if(!el.clientWidth)return;
+  const mini=!!c.mini,H=c.h||(W<560?200:240);
+  const m=mini?{l:2,r:6,t:6,b:4}:{l:c.l||30,r:c.r!=null?c.r:58,t:18,b:26};
+  const x0=c.x0,x1=c.x1,X=x=>m.l+(x-x0)/(x1-x0)*(W-m.l-m.r),Y=y=>m.t+(1-y/100)*(H-m.t-m.b);
+  const P=c.pts.filter(p=>p[0]>=x0),F=c.fc||[];
+  const path=a=>a.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("");
+  const bg=c.bg||"#0c1430";
+  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.aria||"Verlauf"}">`;
+  if(mini){s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(150,175,255,.25)"/><line x1="${m.l}" x2="${W-m.r}" y1="${Y(50)}" y2="${Y(50)}" stroke="rgba(150,175,255,.1)"/><line x1="${m.l}" x2="${W-m.r}" y1="${Y(100)}" y2="${Y(100)}" stroke="rgba(150,175,255,.1)"/>`;}
+  else{(c.yg||[0,25,50,75,100]).forEach(g=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(g)}" y2="${Y(g)}" stroke="rgba(150,175,255,${g?.1:.28})"/><text x="${m.l-8}" y="${Y(g)+4}" text-anchor="end" class="ax">${c.yf?c.yf(g):g}</text>`;});
+   const tk=(c.ticks||[]).filter(t=>t>=x0&&t<=x1),tl=tk[tk.length-1];let lx=-1e9;tk.forEach(t=>{const px=X(t);if(px-lx<34||(t!==tl&&X(tl)-px<34))return;lx=px;s+=`<text x="${px}" y="${H-7}" text-anchor="middle" class="ax">${t}</text>`;});}
+  if(P.length>1)s+=`<path d="${path(P)} L${X(P[P.length-1][0]).toFixed(1)} ${Y(0)} L${X(P[0][0]).toFixed(1)} ${Y(0)}Z" fill="rgba(120,213,255,.09)"/>`;
+  if(F.length>1)s+=`<path d="${path(F)}" fill="none" stroke="var(--ice)" stroke-width="2" stroke-dasharray="5 5" opacity=".75"/>`;
+  if(P.length>1)s+=`<path d="${path(P)}" fill="none" stroke="var(--ice)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if(!mini&&c.dots!==false)P.forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="var(--ice)" stroke="${bg}" stroke-width="2"/>`);
+  else if(P.length){const L=P[P.length-1];s+=`<circle cx="${X(L[0])}" cy="${Y(L[1])}" r="3.5" fill="var(--ice)" stroke="${bg}" stroke-width="2"/>`;}
+  if(F.length>1){const e=F[F.length-1];s+=`<circle cx="${X(e[0])}" cy="${Y(e[1])}" r="${mini?3:4}" fill="${bg}" stroke="var(--ice)" stroke-width="2"/>`;}
+  if(!mini&&c.lab!==false&&P.length){const L=P[P.length-1];s+=`<text x="${X(L[0])-8}" y="${Y(L[1])-10}" text-anchor="end" class="lb">heute ${r0(L[1])}</text>`;
+   if(F.length>1){const e=F[F.length-1];s+=`<text x="${X(e[0])+8}" y="${Y(e[1])+4}" class="lb mu">${r0(e[1])}</text>`;}}
+  if(!mini)s+=`<line class="xh" y1="${m.t}" y2="${H-m.b}" stroke="rgba(234,240,255,.45)" visibility="hidden"/><circle class="hd" r="6" fill="none" stroke="#fff" stroke-width="2" visibility="hidden"/><rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/>`;
+  s+=`</svg>`;
+  el.innerHTML=s+(mini?"":`<div class="tip" hidden></div>`);
+  if(mini)return;
+  const all=[...P.map(p=>({p,f:0})),...F.slice(1).map(p=>({p,f:1}))];
+  const svg=el.querySelector("svg"),xh=svg.querySelector(".xh"),hd=svg.querySelector(".hd"),tip=el.querySelector(".tip");
+  const mv=e=>{const r=svg.getBoundingClientRect(),mx=e.clientX-r.left;let b=all[0],bd=1e9;all.forEach(a=>{const d=Math.abs(X(a.p[0])-mx);if(d<bd){bd=d;b=a;}});if(!b)return;
+   const px=X(b.p[0]),py=Y(b.p[1]);xh.setAttribute("x1",px);xh.setAttribute("x2",px);xh.setAttribute("visibility","visible");hd.setAttribute("cx",px);hd.setAttribute("cy",py);hd.setAttribute("visibility","visible");
+   tip.hidden=false;tip.innerHTML=c.tip?c.tip(b.p,b.f):`<b>${b.p[0]}</b>: ${r0(b.p[1])}`;const tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(px,tw/2+2),W-tw/2-2)+"px";tip.style.top=Math.max(py-12,tip.offsetHeight+2)+"px";};
+  const out=()=>{xh.setAttribute("visibility","hidden");hd.setAttribute("visibility","hidden");tip.hidden=true;};
+  svg.addEventListener("pointermove",mv);svg.addEventListener("pointerdown",mv);svg.addEventListener("pointerleave",out);
+ };
+ el._draw=draw;draw();
+ if(!el._ro&&window.ResizeObserver){el._ro=new ResizeObserver(()=>{if(el._w!==el.clientWidth)el._draw();});el._ro.observe(el);}
+}
+const series=(h,u)=>{const P=[];h.forEach((v,i)=>{if(v!=null)P.push([YRS[i],v]);});P.push([NOW,u]);return P;};
+const tipQ=(p,f)=>`<b>${p[0]}</b>${f?" Prognose":""}: <b>${r0(p[1])}</b><small>${stage(p[1])}</small>`;
+
+/* ---------- Überblick ---------- */
+$("#stand").textContent=FW.stand;
+$("#idx").textContent=r0(IDX);
+$("#lede").innerHTML=`Die großen offenen Fragen der Wissenschaft, jede mit Verständnis-Score, Verlauf seit 1900, Prognose für 2035 und KI-Hebel. Seit 2000 ist der Schnitt von ${r0(IH[I2000])} auf ${r0(IDX)} gestiegen, seit 2020 um ${r0(IDX-IH[I2020])} Punkte; bis 2035 könnten es ${r0(IDX35)} sein.`;
+const claims=QS.filter(q=>q.s==="claim");
+$("#facts").innerHTML=[
+ [QS.length,`offene Fragen in ${FW.fields.length} Feldern`,`davon ${NEWQ.length} neu · plus ${R.length} Rätsel der Erde`],
+ [sg(IDX-IH[I2020]),"Punkte seit 2020",`seit 2000: ${sg(IDX-IH[I2000])}`],
+ [r0(IDX35),"Prognose für 2035",`Stufe heute: ${stage(IDX)}`],
+ [claims.length,"Lösungen 2026 beansprucht","maschinell geprüft, Begutachtung läuft"]
+].map(([b,s,m])=>`<div><b>${b}</b><span>${s}<small>${m}</small></span></div>`).join("");
+let CY=ls.cy!==undefined?ls.cy:"2020";
+const CYS=["2000","2010","2020","2024"];
+function fchart(){
+ $("#cmp").innerHTML=`<span>Vergleich mit</span>`+CYS.map(y=>`<button class="chip" type="button" data-y="${y}" aria-pressed="${CY===y}">${y}</button>`).join("")+`<button class="chip" type="button" data-y="" aria-pressed="${CY===""}">aus</button>`;
+ const ci=CY?YRS.indexOf(+CY):-1;
+ $("#fchart").innerHTML=[...fs].sort((a,b)=>b.u-a.u).map(f=>{const pv=ci>=0?f.h[ci]:null;return `<a class="fr" href="#f-${f.id}"><span class="fn">${f.t}<small><span class="hn">${f.n} Fragen · </span>${pv!=null?`<span class="dl">${sg(f.u-pv)}</span> seit ${CY}`:stage(f.u)}</small></span>${bar(f.u,f.z,"",pv!=null?`<i class="c" style="left:calc(${pv}% - 1.5px)"></i>`:"")}<b>${r0(f.u)}</b></a>`;}).join("");
+ $("#fleg").innerHTML=`<span><i style="background:var(--cob)"></i>heute</span><span><i style="background:rgba(120,213,255,.3);box-shadow:inset -2px 0 0 var(--ice)"></i>Prognose 2035</span>${ci>=0?`<span><i style="width:3px;background:var(--ink)"></i>Stand ${CY}</span>`:""}`;
+}
+$("#cmp").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;CY=b.dataset.y;ls.cy=CY;save();fchart();});
+fchart();
+let RG=ls.rg||"1900";
+function ixChart(){
+ $("#rng").innerHTML=[["1900","Seit 1900"],["2000","Seit 2000"]].map(([k,v])=>`<button class="chip" type="button" data-r="${k}" aria-pressed="${RG===k}">${v}</button>`).join("");
+ const x0=+RG,ticks=x0===1900?[1900,1950,1980,2000,2020,2035]:[2000,2010,2020,2024,2035];
+ lc($("#ix-c"),{pts:series(IH,IDX),fc:[[NOW,IDX],[FUT,IDX35]],x0,x1:FUT,ticks,aria:"Gesamtindex von 1900 bis 2035",tip:tipQ});
+}
+$("#rng").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;RG=b.dataset.r;ls.rg=RG;save();ixChart();});
+$("#ix-t").innerHTML=`<table><thead><tr><th>Feld</th>${YRS.map(y=>`<th>${y}</th>`).join("")}<th>${NOW}</th><th>${FUT}*</th></tr></thead><tbody><tr><td><b>Gesamt</b></td>${IH.map(v=>`<td><b>${r0(v)}</b></td>`).join("")}<td><b>${r0(IDX)}</b></td><td><b>${r0(IDX35)}</b></td></tr>${fs.map(f=>`<tr><td>${f.t}</td>${f.h.map(v=>`<td>${r0(v)}</td>`).join("")}<td>${r0(f.u)}</td><td>${r0(f.z)}</td></tr>`).join("")}</tbody></table><p class="mute" style="font-size:12px">* Prognose</p>`;
+$("#sm").innerHTML=fs.map(f=>`<a class="smc" href="#f-${f.id}"><div class="h"><span>${f.t}</span><b>${r0(f.u)}</b></div><div class="d"><span class="dl">${sg(f.u-f.h[I2000])}</span> seit 2000 · 2035: ${r0(f.z)}</div><div class="lc" data-sm="${f.id}"></div></a>`).join("");
+const smDraw=()=>document.querySelectorAll("[data-sm]").forEach(el=>{const f=fs.find(x=>x.id===el.dataset.sm);lc(el,{mini:true,h:64,pts:series(f.h,f.u),fc:[[NOW,f.u],[FUT,f.z]],x0:1900,x1:FUT,bg:"#0a1024"});});
+const nN=NEWN.filter(o=>o.n[3]===0).length,nP=NEWN.filter(o=>o.n[3]===1).length;
+const nNeu=NEWQ.length+NEWN.length;
+$("#nav-neu").textContent=nNeu||"";
+if(!nNeu)$("#nav-neu").hidden=true;
+$("#nu-sub").textContent=nNeu?`Version ${V} vom ${FW.stand}: ${NEWQ.length} neue Fragen und ${NEWN.length} neue Meldungen. Rot markiert ist alles, was mit diesem Update dazukam.`:FW.log[0][1];
+$("#nu-row").innerHTML=`<span><b>${NEWQ.length}</b>neue Fragen</span><span><b>${NEWN.length}</b>neue Meldungen</span><span><b>${nN}</b>davon Fachjournal</span><span><b>${nP}</b>davon Vorab, unbegutachtet</span>`;
+const nwCard=o=>`<a class="nw" href="#q-${o.q.id}"><time>${fd(o.d)}</time><span class="bd">${isN(o.n)?NB+pb(o.n):""}</span><b>${o.q.t}</b><span>${o.x}</span></a>`;
+$("#nu-news").innerHTML=NEWN.slice(0,6).map(nwCard).join("");
+if(!nNeu){$("#nu-row").hidden=true;$("#nu-news").hidden=true;}
+$("#claims").innerHTML=claims.map(q=>`<a class="cl" href="#q-${q.id}"><div class="cm"><span>${FI[q.f].t}</span>${sb(q.s)}</div><h3>${q.t}</h3><p>${q.n.length?q.n[q.n.length-1][1]:q.k}</p><span class="go">Prüfstand ansehen →</span></a>`).join("");
+$("#news").innerHTML=NW.slice(0,9).map(nwCard).join("");
+const rk=(L,val,cls,z)=>L.map(q=>`<li><a href="#q-${q.id}"><span>${q.t}<small>${FI[q.f].t}</small></span><b>${val(q)}</b>${bar(cls==="ai"?q.ai:q.u,z===true?q.z:null,cls,z==="g"?`<i class="c" style="left:calc(${hv(q,I2020)}% - 1.5px)"></i>`:"")}</a></li>`).join("");
+$("#rk-gain").innerHTML=rk([...QS].sort((a,b)=>gain(b,I2020)-gain(a,I2020)||b.u-a.u).slice(0,8),q=>sg(gain(q,I2020)),"","g");
+$("#rk-ai").innerHTML=rk([...QS].sort((a,b)=>b.ai-a.ai||b.u-a.u).slice(0,8),q=>q.ai,"ai");
+$("#rk-low").innerHTML=rk([...QS].sort((a,b)=>a.u-b.u||a.z-b.z).slice(0,8),q=>q.u,"");
+$("#rk-jump").innerHTML=rk([...QS].sort((a,b)=>(b.z-b.u)-(a.z-a.u)).slice(0,8),q=>"+"+(q.z-q.u),"",true);
+
+/* ---------- Feld ---------- */
+const firstY=q=>{const i=q.h.findIndex(v=>v!=null);return i<0?NOW:YRS[i];};
+const qHTML=q=>{
+ const d=done(q),n=q.st.length,g=q.h[I2020]!=null?gain(q,I2020):null;
+ return `<details class="q" id="q-${q.id}"><summary><div><h3>${isNewQ(q)?NB+" ":""}${q.t}</h3><div class="qm">${sb(q.s)}${g!=null&&g>0?`<span><span class="dl">${sg(g)}</span> seit 2020</span>`:""}<span>Meilensteine ${d}/${n}</span><span>KI-Hebel ${q.ai}</span>${q.n.some(isN)?`<span style="color:var(--hot)">neue Meldung</span>`:q.n.length?`<span>zuletzt ${fd(lastN(q))}</span>`:""}</div></div><div class="qr"><b>${q.u}</b>${bar(q.u,q.z)}</div></summary>
+ <div class="qb"><p class="qk">${q.k}</p>
+ <div class="mtr"><div><span>Verständnis heute</span><b>${q.u}</b>${bar(q.u)}</div><div><span>Prognose 2035</span><b>${q.z}</b>${bar(q.u,q.z)}</div><div><span>KI-Hebel</span><b>${q.ai}</b>${bar(q.ai,null,"ai")}</div></div>
+ <div class="qv"><div class="ch-h"><h4>Verlauf</h4><p>${[firstY(q)>1900?`offene Frage ab etwa ${firstY(q)}`:"",q.h[I2000]!=null?`seit 2000 ${sg(gain(q,I2000))}`:"",g!=null?`seit 2020 ${sg(g)}`:""].filter(Boolean).join(" · ")}</p></div><div class="lc" data-qc="${q.id}"></div></div>
+ <div class="qg"><div>
+  ${q.th.length?`<section><h4>Die Theorien und wie gut sie belegt sind</h4><div class="th">${q.th.map(([t,v,x])=>`<div><div class="tn">${t}<span>${v==null?"keine Wertung":v>=70?"stark":v>=45?"mittel":v>=20?"schwach":"kaum"}</span></div>${v==null?"":`<div class="bar"><i class="u" style="width:${Math.max(v,2)}%"></i></div>`}<p>${x}</p></div>`).join("")}</div></section>`:""}
+  <section><h4>Schritte zur Lösung</h4><div class="sp"><span>${d} von ${n} erledigt</span><div class="bar"><i class="u" style="width:${n?d/n*100:0}%"></i></div></div><ol class="steps">${q.st.map(([t,s])=>`<li class="d${s}"><i></i><span>${t}</span><em>${s===2?"erledigt":s===1?"läuft":"offen"}</em></li>`).join("")}</ol></section>
+ </div><div>
+  ${q.n.length?`<section><h4>Neueste Forschung</h4><ul class="tl">${[...q.n].sort((a,b)=>a[0]<b[0]?1:-1).map(x=>`<li class="${isN(x)?"nn":""}"><div class="tm">${fd(x[0])} ${isN(x)?NB+pb(x):""}</div>${x[1]}</li>`).join("")}</ul></section>`:""}
+  ${q.sim?`<section class="simb"><h4>Simulationsidee</h4>${q.sim}${PLAY[q.id]?`<br><a href="#${PLAY[q.id]}">Jetzt ausprobieren →</a>`:""}</section>`:""}
+  <section class="kib"><h4>Wie KI helfen kann</h4>${q.ki}</section>
+  <section><h4>Was ein Angriff braucht</h4><p style="margin:.2em 0 .6em">${kt(q.kk)} ${KK[q.kk].d}</p>
+   <div class="tw"><table class="ktab"><thead><tr><th class="n">Rechenzeit vor einem Jahr</th><th class="n">heute</th><th class="n">in einem Jahr</th></tr></thead><tbody><tr><td class="n" data-l="vor einem Jahr">${span(q.kk,FACTOR)}</td><td class="n" data-l="heute"><b>${span(q.kk,1)}</b></td><td class="n" data-l="in einem Jahr">${span(q.kk,1/FACTOR)}</td></tr></tbody></table></div>
+   <p class="mute" style="font-size:13px;margin:.6em 0 0">Grobe Größenordnung nur für Rechenzeit, ohne Personal und Geräte. Preisverfall nach Epoch AI: je Jahr etwa Faktor 13.${q.kk==="l"||q.kk==="g"?" Hier entscheidet ohnehin das Experiment, nicht der Rechner.":""}</p>
+   ${q.wer?`<p style="margin:.6em 0 0;font-size:14px"><span class="mute" style="font-size:13px">Zuletzt dabei, laut den Quellen unten:</span> ${q.wer.join(", ")}</p>`:""}
+   ${q.ang?`<p style="margin:.6em 0 0"><a class="btn" href="#angreifen">In der Liste „Jetzt angreifbar“ ansehen</a></p>`:""}
+  </section>
+  ${q.r?`<section><a class="btn rl" href="#r-${q.r}">Im Rätsel-Atlas ansehen</a></section>`:""}
+  ${q.src.length?`<section><h4>Quellen</h4><ul class="src">${q.src.map(([l,u])=>`<li><a href="${u}">${l}</a></li>`).join("")}</ul></section>`:""}
+ </div></div></div></details>`;
+};
+const qChart=el=>{const q=QS.find(x=>x.id===el.dataset.qc);if(!q)return;lc(el,{h:170,pts:series(q.h,q.u),fc:[[NOW,q.u],[FUT,q.z]],x0:1900,x1:FUT,ticks:[1900,1950,2000,2035],aria:"Verlauf "+q.id,tip:tipQ,bg:"#0a1024"});};
+function feld(id,openQ){
+ const f=fs.find(x=>x.id===id);if(!f)return false;
+ const i=fs.indexOf(f),pv=fs[(i-1+fs.length)%fs.length],nx=fs[(i+1)%fs.length];
+ const L=byF(id).sort((a,b)=>b.u-a.u);
+ const nq=L.filter(isNewQ).length;
+ $("#feld").innerHTML=`<section class="in fh"><a class="back" href="#start">← Überblick</a>
+ <nav class="scroll fchips" aria-label="Felder">${fs.map(x=>`<a class="chip" href="#f-${x.id}" ${x.id===id?'aria-current="page"':""}>${x.t}</a>`).join("")}</nav>
+ <div class="fg"><div><p class="eye">Feld · ${f.n} Fragen${nq?` · ${nq} neu`:""}</p><h1>${f.t}</h1><p class="d">${f.d}</p></div>
+ <div class="tile"><div class="tt"><div><span class="mute" style="font-size:13px">Verständnis im Schnitt</span><div class="big">${r0(f.u)}</div></div><div class="stg">${stage(f.u)}<small>seit 2000 ${sg(f.u-f.h[I2000])}</small></div></div>
+ <div class="mt"><div><span>Heute</span>${bar(f.u)}<b>${r0(f.u)}</b></div><div><span>Prognose 2035</span>${bar(f.u,f.z)}<b>${r0(f.z)}</b></div><div><span>KI-Hebel</span>${bar(f.ai,null,"ai")}<b>${r0(f.ai)}</b></div></div></div></div>
+ <div class="card fv"><div class="ch-h"><h2 style="font-size:19px">Verlauf des Feldes</h2><p>Schnitt der ${f.n} Fragen · gestrichelt: Prognose</p></div><div class="lc" id="fv-c"></div></div></section>
+ <section class="in qs">${L.map(qHTML).join("")}</section>
+ <div class="in"><nav class="pn"><a href="#f-${pv.id}">← ${pv.t}</a><a href="#f-${nx.id}">${nx.t} →</a></nav></div>`;
+ lc($("#fv-c"),{pts:series(f.h,f.u),fc:[[NOW,f.u],[FUT,f.z]],x0:1900,x1:FUT,ticks:[1900,1950,1980,2000,2020,2035],aria:"Verlauf "+f.t,tip:tipQ});
+ document.querySelectorAll("#feld details.q").forEach(d=>d.addEventListener("toggle",()=>{if(d.open){const el=d.querySelector("[data-qc]");if(el&&!el.firstChild)qChart(el);}}));
+ if(openQ){const el=document.getElementById("q-"+openQ);if(el){el.open=true;requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));return true;}}
+ window.scrollTo(0,0);return true;
+}
+
+/* ---------- Neu ---------- */
+let NF=ls.nf||"alle";
+function neu(){
+ $("#nu-eye").textContent=`Neu · Version ${V} · Stand ${FW.stand}`;
+ $("#nu-what").innerHTML=`<b>Version ${V}:</b> ${FW.log[0][1].replace(/^Version \d+: /,"")}`;
+ $("#nu-st").innerHTML=[[NEWQ.length,"neue Fragen"],[NEWN.length,"neue Meldungen"],[nN,"davon Fachjournal"],[nP,"davon Vorab, unbegutachtet"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
+ $("#nu-f").innerHTML=[["alle","Alles"],["q","Neue Fragen"],["n","Neue Meldungen"],["p1","Nur Vorab"],["p0","Nur Fachjournal"]].map(([k,v])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${NF===k}">${v}</button>`).join("");
+ let h="";
+ if(NF==="alle"||NF==="q"){h+=`<h2>Neue Fragen</h2><p class="mute" style="margin:0">${NEWQ.length} Fragen, nach Feld sortiert</p><div class="nqg">${NEWQ.map(q=>`<a class="nq" href="#q-${q.id}"><div class="m"><span>${FI[q.f].t}</span>${sb(q.s)}</div><h3>${q.t}</h3><p>${q.k}</p><div class="s">${bar(q.u,q.z)}<b>${q.u}</b></div></a>`).join("")}</div>`;}
+ if(NF!=="q"){const L=NEWN.filter(o=>NF==="p1"?o.n[3]===1:NF==="p0"?o.n[3]===0:true);
+  h+=`<h2>${NF==="p1"?"Vorab-Meldungen, noch nicht begutachtet":NF==="p0"?"Meldungen aus Fachjournalen":"Neue Meldungen"}</h2><p class="mute" style="margin:0">${L.length} Meldungen, neueste zuerst</p><ul class="nl">${L.map(o=>`<li><a href="#q-${o.q.id}"><time>${fd(o.d)}</time><div><div class="bd">${pb(o.n)}<span>${FI[o.q.f].t}</span></div><b>${o.q.t}</b><span class="x">${o.x}</span></div></a></li>`).join("")}</ul>`;}
+ $("#nu-l").innerHTML=h;
+}
+$("#nu-f").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;NF=b.dataset.f;ls.nf=NF;save();neu();});
+
+/* ---------- Alle Fragen ---------- */
+let FQ={s:"",f:"alle",o:"u",st:"alle"};
+try{Object.assign(FQ,JSON.parse(localStorage.getItem("fw-wg")||"{}"));FQ.s="";}catch(e){}
+const saveFQ=()=>{try{localStorage.setItem("fw-wg",JSON.stringify({f:FQ.f,o:FQ.o,st:FQ.st}));}catch(e){}};
+$("#fq-f").innerHTML=`<option value="alle">Alle Felder</option>`+FW.fields.map(f=>`<option value="${f.id}">${f.t}</option>`).join("");
+if(!FI[FQ.f])FQ.f="alle";
+$("#fq-f").value=FQ.f;$("#fq-o").value=FQ.o;if(!$("#fq-o").value){FQ.o="u";$("#fq-o").value="u";}
+function stChips(){$("#fq-st").innerHTML=[["alle","Jeder Status"],["neu","Neu"],...Object.entries(ST)].map(([k,v])=>`<button class="chip" type="button" data-s="${k}" aria-pressed="${FQ.st===k}">${v}</button>`).join("");}
+function list(){
+ const s=FQ.s.trim().toLowerCase();
+ let L=QS.filter(q=>(FQ.f==="alle"||q.f===FQ.f)&&(FQ.st==="alle"||(FQ.st==="neu"?isNewQ(q):q.s===FQ.st))&&(!s||(q.t+" "+q.k+" "+FI[q.f].t).toLowerCase().includes(s)));
+ const o=FQ.o;
+ L.sort((a,b)=>o==="ai"?b.ai-a.ai:o==="d"?gain(b,I2020)-gain(a,I2020):o==="j"?(b.z-b.u)-(a.z-a.u):o==="n"?(lastN(b)>lastN(a)?1:lastN(b)<lastN(a)?-1:0):o==="t"?a.t.localeCompare(b.t,"de"):b.u-a.u);
+ $("#fq-n").textContent=L.length===1?"1 Frage":L.length+" Fragen";
+ $("#fq-l").innerHTML=L.length?L.map(q=>{const g=q.h[I2020]!=null?gain(q,I2020):null;return `<a class="qi" href="#q-${q.id}"><div><div class="t">${isNewQ(q)?NB+" ":""}${q.t}</div><div class="m"><span>${FI[q.f].t}</span>${sb(q.s)}${g?`<span><span class="dl">${sg(g)}</span> seit 2020</span>`:""}<span>${done(q)}/${q.st.length} Meilensteine</span></div></div>${bar(q.u,q.z)}<b>${q.u}</b><span class="k">${q.ai}<small>KI</small></span></a>`;}).join(""):`<p class="mute" style="padding:24px 0">Nichts gefunden. Anderen Begriff probieren oder Filter zurücksetzen.</p>`;
+}
+$("#fq-s").addEventListener("input",e=>{FQ.s=e.target.value;list();});
+$("#fq-f").addEventListener("change",e=>{FQ.f=e.target.value;saveFQ();list();});
+$("#fq-o").addEventListener("change",e=>{FQ.o=e.target.value;saveFQ();list();});
+$("#fq-st").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;FQ.st=b.dataset.s;saveFQ();stChips();list();});
+
+/* ---------- Simulationen ---------- */
+const SIMV={gs:false,ph:false};let simOn=false;
+const io=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{SIMV[e.target.dataset.k]=e.isIntersecting;}),{threshold:.05}):null;
+// Turing-Muster (Gray-Scott)
+const GS={N:128,f:.035,k:.065,run:true};
+{const N=GS.N;GS.U=new Float32Array(N*N);GS.V=new Float32Array(N*N);GS.U2=new Float32Array(N*N);GS.V2=new Float32Array(N*N);}
+const GSP=[["Flecken",.035,.065],["Zellteilung",.0367,.0649],["Korallen",.0545,.062],["Labyrinth",.029,.057],["Würmer",.078,.061]];
+GS.seed=()=>{const N=GS.N;GS.U.fill(1);GS.V.fill(0);for(let n=0;n<14;n++){const cx=Math.random()*N|0,cy=Math.random()*N|0;for(let y=-3;y<=3;y++)for(let x=-3;x<=3;x++){const i=((cy+y+N)%N)*N+((cx+x+N)%N);GS.U[i]=.5;GS.V[i]=.25+Math.random()*.1;}}};
+GS.step=()=>{const N=GS.N,f=GS.f,k=GS.k;let a=GS.U,b=GS.V,c=GS.U2,d=GS.V2;
+ for(let y=0;y<N;y++){const ym=((y-1+N)%N)*N,y0=y*N,yp=((y+1)%N)*N;for(let x=0;x<N;x++){const xm=(x-1+N)%N,xp=(x+1)%N,i=y0+x;
+  const lu=-a[i]+.2*(a[ym+x]+a[yp+x]+a[y0+xm]+a[y0+xp])+.05*(a[ym+xm]+a[ym+xp]+a[yp+xm]+a[yp+xp]);
+  const lv=-b[i]+.2*(b[ym+x]+b[yp+x]+b[y0+xm]+b[y0+xp])+.05*(b[ym+xm]+b[ym+xp]+b[yp+xm]+b[yp+xp]);
+  const u=a[i],v=b[i],r=u*v*v;c[i]=u+(lu-r+f*(1-u));d[i]=v+(.5*lv+r-(k+f)*v);}}
+ GS.U=c;GS.V=d;GS.U2=a;GS.V2=b;};
+const LUT=(()=>{const st=[[5,8,20],[22,34,90],[111,148,255],[120,213,255],[234,240,255]],o=new Uint8Array(256*3);for(let i=0;i<256;i++){const t=i/255*(st.length-1),j=Math.min(st.length-2,t|0),u=t-j;for(let c=0;c<3;c++)o[i*3+c]=st[j][c]+(st[j+1][c]-st[j][c])*u;}return o;})();
+const gsCv=$("#gs-cv"),gsCx=gsCv.getContext("2d"),gsImg=gsCx.createImageData(GS.N,GS.N);
+GS.draw=()=>{const D=gsImg.data,V2=GS.V;for(let i=0;i<V2.length;i++){const t=Math.min(255,Math.max(0,V2[i]*2.8*255))|0;D[i*4]=LUT[t*3];D[i*4+1]=LUT[t*3+1];D[i*4+2]=LUT[t*3+2];D[i*4+3]=255;}gsCx.putImageData(gsImg,0,0);};
+const gsUI=()=>{$("#gs-pre").innerHTML=GSP.map(([n,f,k])=>`<button class="chip" type="button" data-f="${f}" data-k="${k}" aria-pressed="${Math.abs(GS.f-f)<1e-5&&Math.abs(GS.k-k)<1e-5}">${n}</button>`).join("");$("#gs-f").value=GS.f;$("#gs-k").value=GS.k;$("#gs-fo").textContent=GS.f.toFixed(4);$("#gs-ko").textContent=GS.k.toFixed(4);$("#gs-pp").textContent=GS.run?"Pause":"Weiter";};
+$("#gs-pre").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;GS.f=+b.dataset.f;GS.k=+b.dataset.k;GS.seed();GS.run=true;gsUI();});
+$("#gs-f").addEventListener("input",e=>{GS.f=+e.target.value;gsUI();});
+$("#gs-k").addEventListener("input",e=>{GS.k=+e.target.value;gsUI();});
+$("#gs-pp").addEventListener("click",()=>{GS.run=!GS.run;gsUI();});
+$("#gs-rs").addEventListener("click",()=>{GS.seed();GS.run=true;gsUI();GS.draw();});
+const gsPaint=e=>{const r=gsCv.getBoundingClientRect(),N=GS.N,cx=(e.clientX-r.left)/r.width*N|0,cy=(e.clientY-r.top)/r.height*N|0;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){const i=((cy+y+N)%N)*N+((cx+x+N)%N);GS.U[i]=.5;GS.V[i]=.3;}if(!GS.run)GS.draw();};
+let gsDown=false;gsCv.addEventListener("pointerdown",e=>{gsDown=true;gsCv.setPointerCapture(e.pointerId);gsPaint(e);});gsCv.addEventListener("pointermove",e=>{if(gsDown)gsPaint(e);});gsCv.addEventListener("pointerup",()=>gsDown=false);gsCv.addEventListener("pointercancel",()=>gsDown=false);
+GS.seed();gsUI();GS.t=0;
+// Phasentrennung (Gitter-Modell mit Platztausch)
+const PH={N:96,T:1.6,d:.3,run:true,ramp:0};
+PH.S=new Int8Array(PH.N*PH.N);
+PH.mix=()=>{const S=PH.S;for(let i=0;i<S.length;i++)S[i]=Math.random()<PH.d?1:-1;};
+PH.tab=()=>{PH.E=new Float64Array(25);for(let dE=-12;dE<=12;dE++)PH.E[dE+12]=dE<=0?1:Math.exp(-dE/PH.T);};
+PH.sweep=n=>{const N=PH.N,S=PH.S,E=PH.E;for(let t=0;t<n;t++){const x=Math.random()*N|0,y=Math.random()*N|0,i=y*N+x,dir=Math.random()*4|0;
+ const x2=dir===0?(x+1)%N:dir===1?(x-1+N)%N:x,y2=dir===2?(y+1)%N:dir===3?(y-1+N)%N:y,j=y2*N+x2;const si=S[i],sj=S[j];if(si===sj)continue;
+ const ni=S[y*N+(x+1)%N]+S[y*N+(x-1+N)%N]+S[((y+1)%N)*N+x]+S[((y-1+N)%N)*N+x]-sj;
+ const nj=S[y2*N+(x2+1)%N]+S[y2*N+(x2-1+N)%N]+S[((y2+1)%N)*N+x2]+S[((y2-1+N)%N)*N+x2]-si;
+ const dE=2*(si*ni+sj*nj);if(dE<=0||Math.random()<E[dE+12]){S[i]=sj;S[j]=si;}}};
+PH.order=()=>{const N=PH.N,S=PH.S;let same=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const s=S[y*N+x];if(s===S[y*N+(x+1)%N])same++;if(s===S[((y+1)%N)*N+x])same++;}const fr=same/(2*N*N),p=PH.d,rnd=p*p+(1-p)*(1-p);return Math.max(0,Math.min(1,(fr-rnd)/(1-rnd)));};
+const phCv=$("#ph-cv"),phCx=phCv.getContext("2d"),phImg=phCx.createImageData(PH.N,PH.N);
+PH.draw=()=>{const D=phImg.data,S=PH.S;for(let i=0;i<S.length;i++){const on=S[i]>0;D[i*4]=on?120:12;D[i*4+1]=on?213:20;D[i*4+2]=on?255:52;D[i*4+3]=255;}phCx.putImageData(phImg,0,0);};
+const PHP=[["Warm: gemischt",3.4],["Kühl: Tröpfchen",1.4],["Langsam abkühlen",-1]];
+const phUI=()=>{$("#ph-pre").innerHTML=PHP.map(([n,t])=>`<button class="chip" type="button" data-t="${t}">${n}</button>`).join("");$("#ph-t").value=PH.T;$("#ph-to").textContent=PH.T.toFixed(2);$("#ph-d").value=PH.d;$("#ph-do").textContent=Math.round(PH.d*100)+" %";$("#ph-pp").textContent=PH.run?"Pause":"Weiter";};
+$("#ph-pre").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=+b.dataset.t;if(t<0){PH.mix();PH.T=4;PH.ramp=1;}else{PH.T=t;PH.ramp=0;}PH.tab();PH.run=true;phUI();});
+$("#ph-t").addEventListener("input",e=>{PH.T=+e.target.value;PH.ramp=0;PH.tab();phUI();});
+$("#ph-d").addEventListener("input",e=>{PH.d=+e.target.value;PH.mix();phUI();PH.draw();});
+$("#ph-pp").addEventListener("click",()=>{PH.run=!PH.run;phUI();});
+$("#ph-rs").addEventListener("click",()=>{PH.mix();PH.run=true;phUI();PH.draw();});
+PH.mix();PH.tab();phUI();PH.fr=0;
+function simLoop(){
+ if(!simOn)return;
+ if(GS.run&&SIMV.gs){for(let i=0;i<10;i++)GS.step();GS.draw();GS.t+=10;$("#gs-ov").textContent="Schritt "+GS.t.toLocaleString("de-DE");}
+ if(PH.run&&SIMV.ph){if(PH.ramp){PH.T=Math.max(1.2,PH.T-.006);PH.tab();if(PH.T<=1.2)PH.ramp=0;$("#ph-t").value=PH.T;$("#ph-to").textContent=PH.T.toFixed(2);}
+  PH.sweep(26000);PH.draw();if(++PH.fr%8===0){const o=PH.order();$("#ph-m").style.width=(o*100).toFixed(0)+"%";$("#ph-mo").textContent=Math.round(o*100)+" %";$("#ph-ov").textContent=PH.T<2.27?"unter der kritischen Temperatur":"über der kritischen Temperatur";}}
+ requestAnimationFrame(simLoop);
+}
+if(io){gsCv.dataset.k="gs";phCv.dataset.k="ph";io.observe(gsCv);io.observe(phCv);}else{SIMV.gs=SIMV.ph=true;}
+GS.draw();PH.draw();
+// Collatz
+const czPath=n=>{const a=[n];while(n!==1&&a.length<5000){n=n%2?3*n+1:n/2;a.push(n);}return a;};
+const czRec=(()=>{const M=100000,L=new Uint16Array(M+1);L[1]=0;const rec=[];let best=-1;for(let s=1;s<=M;s++){let n=s,c=0;while(n>=s&&n!==1){n=n%2?3*n+1:n/2;c++;}const v=(s===1?0:c+L[n]);L[s]=v;if(v>best){best=v;rec.push([s,v]);}}return rec;})();
+let CZ={n:ls.cz||27,log:true};
+function cz(){
+ const p=czPath(CZ.n),mx=Math.max(...p);
+ $("#cz-n").value=CZ.n;
+ $("#cz-st").innerHTML=`<div><b>${(p.length-1).toLocaleString("de-DE")}</b><span>Schritte bis 1</span></div><div><b>${mx>=1e6?(mx/1e6).toLocaleString("de-DE",{maximumFractionDigits:1})+" Mio.":mx.toLocaleString("de-DE")}</b><span>höchster Wert</span></div><div><b>${(mx/CZ.n).toLocaleString("de-DE",{maximumFractionDigits:1})}×</b><span>über dem Start</span></div>`;
+ $("#cz-log").setAttribute("aria-pressed",CZ.log);
+ const el=$("#cz-c");const lg=CZ.log,top=Math.max(lg?Math.log10(mx)*1.05:mx*1.05,lg?.5:2);
+ const pts=p.map((v,i)=>[i,(lg?Math.log10(v):v)/top*100]);
+ let yg=[0];if(lg){for(let e=1;e<=top;e++)yg.push(e/top*100);}else{const raw=top/4,mg=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,2.5,5,10].map(x=>x*mg).find(x=>x>=raw);for(let v=st;v<=top;v+=st)yg.push(v/top*100);}
+ if(yg.length>7)yg=yg.filter((v,i)=>i%2===0);
+ const fmt=val=>val>=1e6?(val/1e6).toLocaleString("de-DE",{maximumFractionDigits:1})+" Mio.":val>=1e4?Math.round(val/1e3).toLocaleString("de-DE")+" Tsd.":Math.round(val).toLocaleString("de-DE");
+ lc(el,{pts,x0:0,x1:Math.max(1,p.length-1),ticks:[0,Math.round((p.length-1)/2),p.length-1],lab:false,dots:p.length<40,l:62,r:12,h:260,bg:"#060a1a",aria:"Collatz-Folge",yg,yf:g=>fmt(lg?Math.pow(10,g/100*top):g/100*top),tip:(pt)=>`Schritt <b>${pt[0]}</b>: <b>${p[pt[0]].toLocaleString("de-DE")}</b>`});
+ $("#cz-rec").innerHTML=czRec.slice(-14).map(([s,v])=>`<button class="chip" type="button" data-n="${s}" aria-pressed="${s===CZ.n}">${s.toLocaleString("de-DE")} · ${v}</button>`).join("");
+}
+$("#cz-go").addEventListener("click",()=>{const n=Math.floor(+$("#cz-n").value);if(n>=1&&n<1e9){CZ.n=n;ls.cz=n;save();cz();}});
+$("#cz-n").addEventListener("keydown",e=>{if(e.key==="Enter")$("#cz-go").click();});
+$("#cz-r").addEventListener("click",()=>{CZ.n=1+Math.floor(Math.random()*99999);cz();});
+$("#cz-log").addEventListener("click",()=>{CZ.log=!CZ.log;cz();});
+$("#cz-rec").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;CZ.n=+b.dataset.n;cz();});
+// Ideenliste
+let IF="alle";
+function ideen(){
+ $("#id-f").innerHTML=[["alle","Alle Felder"],...FW.fields.map(f=>[f.id,f.t])].map(([k,v])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${IF===k}">${v}</button>`).join("");
+ const L=QS.filter(q=>q.sim&&(IF==="alle"||q.f===IF));
+ $("#id-l").innerHTML=L.map(q=>`<a class="idr" href="${PLAY[q.id]?"#"+PLAY[q.id]:"#q-"+q.id}"><b>${q.t}<small>${FI[q.f].t}${PLAY[q.id]?` · <span class="play">Spielbar</span>`:""}</small></b><span>${q.sim}</span></a>`).join("");
+}
+$("#id-f").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;IF=b.dataset.f;ideen();});
+
+/* ---------- Rätsel ---------- */
+const RC={bau:"Bauwerke",obj:"Objekte & Technik",geo:"Geologie & Natur",see:"Schiffe & Flugzeuge",stadt:"Verlorene Städte"};
+const RS={off:"Offen",part:"Teilweise geklärt",done:"Geklärt / gefunden"};
+const rsb=s=>`<span class="sb ${s==="off"?"s-off":s==="part"?"s-prog":"s-done"}"><i></i>${RS[s]}</span>`;
+let RF="alle";
+const rc=s=>R.filter(t=>t.s===s).length;
+$("#r-st").innerHTML=`<span><b>${rc("off")}</b>offen</span><span><b>${rc("part")}</b>teilweise geklärt</span><span><b>${rc("done")}</b>geklärt oder gefunden</span>`;
+function rList(openId){
+ $("#r-cat").innerHTML=[["alle","Alle"],...Object.entries(RC)].map(([k,v])=>`<button class="chip" type="button" data-c="${k}" aria-pressed="${RF===k}">${v}</button>`).join("");
+ const L=R.filter(t=>RF==="alle"||t.c===RF);
+ $("#r-l").innerHTML=L.map(t=>`<details class="q rq" id="r-${t.id}"><summary><div><h3>${t.t}</h3><div class="rp">${RC[t.c]} · ${t.p} · ${t.e}</div></div>${rsb(t.s)}</summary>
+ <div class="qb"><p class="qk">${t.k}</p><p class="rofq">${t.q}</p>
+ <div class="qg"><div><section><h4>Vorgeschichte</h4><p style="margin:0">${t.v}</p></section>
+ <section><h4>Was gesichert ist</h4><ul style="margin:0;padding-left:20px">${t.f.map(x=>`<li>${x}</li>`).join("")}</ul></section>
+ <section><h4>Die Theorien</h4><div class="th">${t.th.map(([n,v,x])=>`<div><div class="tn">${n}<span>${v==null?"keine Wertung":v>=70?"stark":v>=45?"mittel":v>=20?"schwach":"kaum"}</span></div>${v==null?"":`<div class="bar"><i class="u" style="width:${Math.max(v,2)}%"></i></div>`}<p>${x}</p></div>`).join("")}</div></section></div>
+ <div>${t.n.length?`<section><h4>Neueste Forschung</h4><ul class="tl">${t.n.map(([d,x])=>`<li><div class="tm">${d}</div>${x}</li>`).join("")}</ul></section>`:""}
+ <section><h4>Was noch offen ist</h4><ul style="margin:0;padding-left:20px">${t.o.map(x=>`<li>${x}</li>`).join("")}</ul></section>
+ <section class="kib"><h4>Einordnung</h4>${t.m}</section>
+ <section><h4>Quellen</h4><ul class="src">${t.src.map(([l,u])=>`<li><a href="${u}">${l}</a></li>`).join("")}</ul></section></div></div></div></details>`).join("");
+ if(openId){const el=document.getElementById("r-"+openId);if(el){el.open=true;requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));return;}}
+}
+$("#r-cat").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;RF=b.dataset.c;rList();});
+
+/* ---------- Angreifen: Kosten, jetzt angreifbare Fragen, Zukunftstechnologien ---------- */
+// Was die Frage als Nächstes braucht, und was die reine Rechenzeit dafür heute ungefähr kostet.
+const KK={
+ r:{t:"Reines Rechnen",d:"Beweisen, Suchen, Simulieren. KI kann direkt ran.",lo:500,hi:20000},
+ rd:{t:"Rechnen auf vorhandenen Daten",d:"Die Messdaten liegen schon da und müssen ausgewertet werden.",lo:5000,hi:200000},
+ l:{t:"Neue Experimente nötig",d:"Rechnen hilft beim Planen, entschieden wird es im Labor.",lo:5000,hi:100000},
+ g:{t:"Großgerät nötig",d:"Teleskop, Detektor, Reaktor oder Bohrung. Rechenzeit ist hier Nebensache.",lo:20000,hi:500000}};
+const FACTOR=13;   // Epoch AI: eine bestimmte KI-Leistung wird je Jahr etwa 13-mal billiger
+const eur=v=>{
+ const r=n=>{const e=Math.pow(10,Math.floor(Math.log10(n)));return Math.round(n/e)*e;};
+ const n=r(v);
+ if(n>=1e9)return (n/1e9).toLocaleString("de-DE")+" Mrd. €";
+ if(n>=1e6)return (n/1e6).toLocaleString("de-DE")+" Mio. €";
+ return n.toLocaleString("de-DE")+" €";};
+const span=(k,m)=>eur(KK[k].lo*m)+" bis "+eur(KK[k].hi*m);
+const kt=k=>`<span class="kt k-${k}">${KK[k].t}</span>`;
+const ANG=QS.filter(q=>q.ang).sort((a,b)=>b.ai-a.ai||a.u-b.u);
+const DONE=QS.filter(q=>q.s==="done"||q.s==="claim").sort((a,b)=>b.u-a.u);
+const ZT=FW.zt||[];
+const ZS=["Idee","im Labor","erster echter Test","kommt gerade"];
+
+function angreifen(){
+ $("#ag-kpi").innerHTML=`<div><b>${ANG.length}</b><span>Fragen, bei denen Rechnen die nächste Hürde ist</span></div>`+
+  `<div><b>${QS.filter(q=>q.kk==="l"||q.kk==="g").length}</b><span>Fragen, die erst ein Experiment braucht</span></div>`+
+  `<div><b>${eur(KK.r.hi)}</b><span>obere Schätzung für einen reinen Rechenangriff heute</span></div>`+
+  `<div><b>${DONE.length}</b><span>gelöst oder in Prüfung</span></div>`;
+ $("#ag-list").innerHTML=ANG.map(q=>`<li><a href="#q-${q.id}">
+  <span class="nm">${q.t}<small>${FI[q.f].t} · ${q.angl}: ${q.ang}${q.wer?" · zuletzt dabei: "+q.wer.join(", "):""}</small></span>
+  <span class="co">${kt(q.kk)}<b>${span(q.kk,1)}</b>Rechenzeit heute</span>
+  <span class="sc"><b>${q.ai}</b><span>KI-Hebel</span></span></a></li>`).join("");
+ $("#ag-kosten").innerHTML=Object.entries(KK).map(([k,v])=>`<tr><td>${kt(k)}<br><span class="mute" style="font-size:13px">${v.d}</span></td><td class="n" data-l="vor einem Jahr">${span(k,FACTOR)}</td><td class="n" data-l="heute"><b>${span(k,1)}</b></td><td class="n" data-l="in einem Jahr">${span(k,1/FACTOR)}</td><td class="n" data-l="Fragen dieser Art">${QS.filter(q=>q.kk===k).length}</td></tr>`).join("");
+ $("#ag-done").innerHTML=DONE.map(q=>`<a href="#q-${q.id}"><b>${q.t}</b><span>${FI[q.f].t} · ${sb(q.s)} · Verständnis ${q.u}</span></a>`).join("");
+}
+function eigen(){
+ const E=FW.eigen||[];const AR={teil:"Teilantwort",luecke:"Lücke gefunden",nichts:"nichts Neues"};
+ $("#ag-eigen").innerHTML=E.length?`<ul class="eg">${E.map(([d,id,v,e,a])=>{const q=QS.find(x=>x.id===id);return `<li><time>${fd(d)}</time><div><b>${q?`<a href="#q-${q.id}">${q.t}</a>`:id} · <span class="pb">${AR[a]||a}</span></b><p>Versucht: ${v}</p><p>Ergebnis: ${e}</p></div></li>`;}).join("")}</ul>`
+  :`<p class="empty">Noch keine eigenen Funde. Der erste Versuch kommt mit dem nächsten täglichen Update. Auch Fehlversuche werden hier eingetragen, damit sichtbar bleibt, was schon probiert wurde.</p>`;
+}
+const zCard=(z,bl)=>`<article class="zc${bl?" bl":""}">
+  ${bl?"":`<div class="zh"><span class="zs z${z.st}"><i></i>${ZS[z.st]}</span><span>breiter Einsatz: ${z.j}</span></div>`}
+  <h3>${z.t}</h3><p>${z.k}</p>
+  ${bl?`<div class="why"><b>Warum wir es noch nicht vermissen:</b> ${z.b}</div>`:""}
+  <h4>Was es brächte</h4><p>${z.w}</p>
+  ${z.h?`<h4>Woran es hakt</h4><p>${z.h}</p>`:""}
+  <h4>Offene Fragen dahinter</h4><ul>${z.o.map(x=>{const q=QS.find(y=>y.t===x);return `<li>${q?`<a href="#q-${q.id}">${x}</a>`:x}</li>`;}).join("")}</ul>
+  ${z.f?`<div class="zq">${z.f.map(f=>FI[f]?`<a class="chip" href="#f-${f}">${FI[f].t}</a>`:"").join("")}</div>`:""}
+  <h4>Quellen</h4><ul class="src">${z.q.map(([l,u])=>`<li><a href="${u}">${l}</a></li>`).join("")}</ul>
+ </article>`;
+function zukunft(){
+ $("#sp-list").innerHTML=(FW.spin||[]).map(x=>`<div><small>${x.j} · ${x.a}</small><b>${x.t}</b><p>${x.h}</p><ul class="src">${x.q.map(([l,u])=>`<li><a href="${u}">${l}</a></li>`).join("")}</ul></div>`).join("");
+ $("#zt-list").innerHTML=ZT.map(z=>zCard(z,false)).join("");
+ $("#bl-list").innerHTML=(FW.blind||[]).map(z=>zCard(z,true)).join("");
+}
+$("#nav-ang").textContent=ANG.length;
+$("#ag-lead").textContent=`Von ${QS.length} offenen Fragen hängen ${ANG.length} an Rechenarbeit, nicht an einem neuen Experiment. Die kann man heute angehen, und zwar günstiger als je zuvor. Der Untertab daneben fragt andersherum: Welche Technik fehlt uns noch, so wie vor 1970 das GPS fehlte?`;
+document.querySelectorAll(".st2").forEach(e=>{e.textContent=FW.stand;});
+
+/* ---------- Methode ---------- */
+$("#log").innerHTML=FW.log.map(([d,x])=>{const p=d.split("-");return `<li><time>${+p[2]}. ${MON[+p[1]-1]} ${p[0]}</time>${x}</li>`;}).join("");
+
+/* ---------- Router ---------- */
+const VW=["start","feld","neu","fragen","angreifen","sim","raetsel","ki","methode"];
+let kiAn=false;
+async function kiEmbed(){if(kiAn)return;kiAn=true;try{const e=await(self.claude&&self.claude.use?self.claude.use("embed"):null);await e?.render?.(document.getElementById("ki-embed"),{server:"Artifacts",tool:"render_artifact",input:{slug:"https://claude.ai/artifact/BMzannDi7CfgH6E21yvpFg"}});}catch(err){}}
+function show(v){VW.forEach(x=>{$("#v-"+x).hidden=x!==v;});document.querySelectorAll(".nav a[data-v]").forEach(a=>{const on=a.dataset.v===v||(v==="feld"&&a.dataset.v==="start");if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+ const s=v==="sim";if(s&&!simOn){simOn=true;requestAnimationFrame(simLoop);}if(!s)simOn=false;}
+const T=" · Grenzjäger";
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1))||"start";
+ if(h.startsWith("f-")&&fs.some(f=>f.id===h.slice(2))){show("feld");feld(h.slice(2));document.title=FI[h.slice(2)].t+T;return;}
+ if(h.startsWith("q-")){const q=QS.find(x=>x.id===h.slice(2));if(q){show("feld");feld(q.f,q.id);document.title=q.t+T;return;}}
+ if(h==="raetsel"||h.startsWith("r-")){show("raetsel");const id=h.startsWith("r-")?h.slice(2):null;if(id){const t=R.find(x=>x.id===id);if(t&&RF!=="alle"&&t.c!==RF)RF="alle";}rList(id);if(!id)window.scrollTo(0,0);document.title="Rätsel-Atlas"+T;return;}
+ if(h==="fragen"){show("fragen");stChips();list();window.scrollTo(0,0);document.title="Alle Fragen"+T;return;}
+ if(h==="angreifen"||h==="zukunft"){const z=h==="zukunft";show("angreifen");
+  if(z)zukunft();else angreifen();
+  $("#ag-jetzt").hidden=z;$("#ag-zukunft").hidden=!z;
+  $("#ag-h1").textContent=z?"Welche Technik fehlt uns noch?":"Was lässt sich jetzt anpacken?";
+  $("#sub-a").setAttribute("aria-current",z?"false":"page");$("#sub-z").setAttribute("aria-current",z?"page":"false");
+  if(!z)eigen();
+  if(!z)$("#sub-a").setAttribute("aria-current","page");else $("#sub-a").removeAttribute("aria-current");
+  if(z)$("#sub-z").setAttribute("aria-current","page");else $("#sub-z").removeAttribute("aria-current");
+  window.scrollTo(0,0);document.title=(z?"Zukunftstechnologien":"Angreifen")+T;return;}
+ if(h==="neu"){show("neu");neu();window.scrollTo(0,0);document.title="Neu"+T;return;}
+ if(h==="sim"||h.startsWith("sim-")){show("sim");cz();ideen();const el=h!=="sim"&&document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));else window.scrollTo(0,0);document.title="Simulationen"+T;return;}
+ if(h==="ki"){show("ki");kiEmbed();window.scrollTo(0,0);document.title="KI-Lagebild"+T;return;}
+ if(h==="methode"){show("methode");window.scrollTo(0,0);document.title="Methode"+T;return;}
+ show("start");ixChart();smDraw();window.scrollTo(0,0);document.title="Grenzjäger";
+}
+addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>

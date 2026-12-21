@@ -1,6 +1,6 @@
-<p align="center"><img src="logo.svg" width="120" alt="Wissensgrenze Logo"></p>
+<p align="center"><img src="logo.svg" width="120" alt="Grenzjäger Logo"></p>
 
-# FrontierWatch Wissensgrenze
+# Grenzjäger
 
 Wie viel verstehen wir von der Welt? Ein Scoreboard der großen offenen Fragen der Wissenschaft, von Dunkler Energie über die Riemann-Hypothese und die Frage, wie eine Zelle funktioniert, bis zu Narkose, Bewusstsein und Kernfusion.
 
@@ -42,4 +42,4 @@ Eine geplante Aufgabe recherchiert neue Studien und weitere offene Fragen, passt
 
 Alle Scores sind Einschätzungen auf Basis der verlinkten Quellen, keine Messungen. Der Verlauf vor 2026 ist eine nachträgliche Schätzung aus den Meilensteinen.
 
-Teil von FrontierWatch, zusammen mit dem [KI-Lagebild](https://github.com/Hiaselabs/frontierwatch).
+Grenzjäger vereint die frühere Wissensgrenze und das KI-Lagebild (früher FrontierWatch) auf einer Seite.
