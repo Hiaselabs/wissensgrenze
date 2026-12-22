@@ -525,10 +525,10 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
 <style>
 .ki{padding-top:32px;padding-bottom:12px}.ki h1{font-size:clamp(30px,3.6vw,42px)}.ki p{max-width:68ch;color:var(--mute);margin:10px 0 0}
 #ki-embed{margin:0 auto 40px;max-width:1400px}
-#ki-embed>a{display:block;padding:20px;color:var(--ice)}
+#ki-embed iframe{display:block;width:100%;height:calc(100vh - 70px);min-height:600px;border:0}
 </style>
-<div class="in ki"><h1>KI-Lagebild</h1><p>Wie weit sind die KI-Modelle auf dem Weg zur Superintelligenz? Score, Stufen, Preise und Folgen für die Arbeit. Wird jeden Montag aktualisiert und läuft hier live mit.</p></div>
-<section id="ki-embed" title="FrontierWatch KI-Lagebild"><a href="https://claude.ai/artifact/BMzannDi7CfgH6E21yvpFg">KI-Lagebild öffnen</a></section>
+<div class="in ki"><h1>KI-Lagebild</h1><p>Wie weit sind die KI-Modelle auf dem Weg zur Superintelligenz? Score, Stufen, Preise und Folgen für die Arbeit. <a href="ki.html">Als eigene Seite öffnen</a></p></div>
+<section id="ki-embed" title="FrontierWatch KI-Lagebild"><iframe src="ki.html" title="FrontierWatch KI-Lagebild" loading="lazy"></iframe></section>
 </main>
 
 <main id="v-methode" hidden>
@@ -984,8 +984,6 @@ $("#log").innerHTML=FW.log.map(([d,x])=>{const p=d.split("-");return `<li><time>
 
 /* ---------- Router ---------- */
 const VW=["start","feld","neu","fragen","angreifen","sim","raetsel","ki","methode"];
-let kiAn=false;
-async function kiEmbed(){if(kiAn)return;kiAn=true;try{const e=await(self.claude&&self.claude.use?self.claude.use("embed"):null);await e?.render?.(document.getElementById("ki-embed"),{server:"Artifacts",tool:"render_artifact",input:{slug:"https://claude.ai/artifact/BMzannDi7CfgH6E21yvpFg"}});}catch(err){}}
 function show(v){VW.forEach(x=>{$("#v-"+x).hidden=x!==v;});document.querySelectorAll(".nav a[data-v]").forEach(a=>{const on=a.dataset.v===v||(v==="feld"&&a.dataset.v==="start");if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
  const s=v==="sim";if(s&&!simOn){simOn=true;requestAnimationFrame(simLoop);}if(!s)simOn=false;}
 const T=" · Grenzjäger";
@@ -1006,7 +1004,7 @@ function route(){
   window.scrollTo(0,0);document.title=(z?"Zukunftstechnologien":"Angreifen")+T;return;}
  if(h==="neu"){show("neu");neu();window.scrollTo(0,0);document.title="Neu"+T;return;}
  if(h==="sim"||h.startsWith("sim-")){show("sim");cz();ideen();const el=h!=="sim"&&document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));else window.scrollTo(0,0);document.title="Simulationen"+T;return;}
- if(h==="ki"){show("ki");kiEmbed();window.scrollTo(0,0);document.title="KI-Lagebild"+T;return;}
+ if(h==="ki"){show("ki");window.scrollTo(0,0);document.title="KI-Lagebild"+T;return;}
  if(h==="methode"){show("methode");window.scrollTo(0,0);document.title="Methode"+T;return;}
  show("start");ixChart();smDraw();window.scrollTo(0,0);document.title="Grenzjäger";
 }

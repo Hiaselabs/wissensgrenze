@@ -18,7 +18,7 @@ Dazu kommen ein **Neu-Tab** mit allem aus dem letzten Update (gekennzeichnet als
 
 ## Stand
 
-Version 4 vom 18. Dezember 2026: 99 Fragen in 12 Feldern, Gesamtindex 40 von 100.
+Version 5 vom 19. Dezember 2026: 105 Fragen in 12 Feldern, Gesamtindex 40 von 100. KI-Lagebild (FrontierWatch): Stand 22. Dezember 2026 mit Claude Opus 5.6.
 
 ## Ansehen
 
@@ -29,6 +29,7 @@ Die Seite ist reines HTML ohne Build-Schritt. `index.html` im Browser öffnen od
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Die komplette Seite: Überblick, Felder, Neu, Alle Fragen, Simulationen, Rätsel-Atlas, Methode |
+| `ki.html` | FrontierWatch, das KI-Lagebild: Modelle, Score, Preise, Offline-Modelle. Erscheint auf der Seite unter „KI-Lagebild“ |
 | `data/fragen.js` | Alle Fragen, eine pro Zeile. Der Kopfkommentar erklärt jedes Feld |
 | `data/raetsel.js` | Die Fälle des Rätsel-Atlas |
 | `tools/check.js` | Prüft `data/fragen.js` vor einem Update: `node tools/check.js` |
