@@ -1848,9 +1848,9 @@ ro($('#mstage'),()=>drawMap(MK));ro($('#estage'),()=>drawMap(ME));
 function loadOne(src){return new Promise((res,rej)=>{const s=D.createElement('script');let done=false;const t=setTimeout(()=>{if(!done){done=true;rej()}},9000);s.src=src;s.onload=()=>{if(!done){done=true;clearTimeout(t);res()}};s.onerror=()=>{if(!done){done=true;clearTimeout(t);s.remove();rej()}};D.head.appendChild(s)})}
 async function loadAny(list){for(const u of list){try{await loadOne(u);return true}catch(e){}}return false}
 async function bootMap(){
-const ok1=await loadAny(['https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js','https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js']);
-const ok2=ok1&&await loadAny(['https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js','https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js']);
-const ok3=ok2&&await loadAny(['https://cdnjs.cloudflare.com/ajax/libs/datamaps/0.5.9/datamaps.world.min.js','https://cdn.jsdelivr.net/npm/datamaps@0.5.9/dist/datamaps.world.min.js']);
+const ok1=await loadAny(['lib/karte.js']);
+const ok2=ok1;
+const ok3=ok2;
 try{const topo=ok3&&window.Datamap&&Datamap.prototype.worldTopo;if(topo&&topo.objects){const key=Object.keys(topo.objects)[0];G.feats=topojson.feature(topo,topo.objects[key]).features.filter(f=>f.id&&f.id!=='ATA');G.feats.forEach(f=>{G.names[f.id]=(f.properties&&f.properties.name)||f.id});$('#mapnote').textContent='Ländergrenzen: Natural Earth (via Datamaps). Länder antippen für Anteile.';drawMap(MK);drawMap(ME);return}}catch(e){}
 $('#mapnote').textContent='Ländergrenzen konnten nicht geladen werden; Standorte werden auf einem Koordinatengitter gezeigt.'}
 
