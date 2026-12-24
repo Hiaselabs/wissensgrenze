@@ -45,3 +45,7 @@ Eine geplante Aufgabe recherchiert neue Studien und weitere offene Fragen, passt
 Alle Scores sind Einschätzungen auf Basis der verlinkten Quellen, keine Messungen. Der Verlauf vor 2026 ist eine nachträgliche Schätzung aus den Meilensteinen.
 
 Grenzjäger vereint die frühere Wissensgrenze und das KI-Lagebild (früher FrontierWatch) auf einer Seite.
+
+## Lizenz
+
+Der Code steht unter der [MIT-Lizenz](LICENSE). Die Schriften in `fonts/` stehen unter der SIL Open Font License.
