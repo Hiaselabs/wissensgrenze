@@ -16,6 +16,8 @@ if (ziele.every(z => fs.existsSync(path.join(path.dirname(z), 'lib/karte.js'))))
   s = s.replace(/await loadAny\(\['https:\/\/cdnjs[^\]]*\/d3\/[^\]]*\]\)/, "await loadAny(['lib/karte.js'])").replace(/&&await loadAny\(\['https:\/\/cdnjs[^\]]*\]\)/g, '');
 }
 if (/['"]https:\/\/(cdnjs|cdn\.jsdelivr|unpkg)/.test(s)) console.warn('Hinweis: Die Seite lädt noch Skripte von fremden Servern.');
+// Der Browser darf nur laden, was im Repo liegt, und nirgendwohin senden
+if (!s.includes('Content-Security-Policy')) s = s.replace(/<meta charset=["']?utf-8["']?\s*\/?>/i, m => m + '\n' + `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; font-src 'self' data: file:; img-src 'self' data: blob: file:; media-src 'self' data: blob: file:; connect-src 'self'; frame-src 'none'; worker-src 'self' blob:; manifest-src 'self'; form-action 'none'; base-uri 'none'">`);
 if (s.length < 300000 || !s.includes('const CATRAW=')) { console.error('Abbruch: Datei wirkt unvollständig'); process.exit(1); }
 for (const m of s.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)) { if (!/type="?(application|module)/.test(m[0].slice(0, 80))) new Function(m[1]); }
 for (const z of ziele) fs.writeFileSync(z, s + '\n');
