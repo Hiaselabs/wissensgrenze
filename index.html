@@ -68,6 +68,7 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
     <a href="#angreifen" data-v="angreifen">Angreifen <span class="cnt" id="nav-ang"></span></a>
     <a href="#sim" data-v="sim">Simulationen</a>
     <a href="#raetsel" data-v="raetsel">Rätsel-Atlas</a>
+    <a href="#grenzen" data-v="grenzen">Grenzen</a>
     <a href="#methode" data-v="methode">Methode</a>
     <a href="#ki" data-v="ki">KI-Lagebild</a>
   </nav>
@@ -555,6 +556,42 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
 <section id="ki-embed" title="FrontierWatch KI-Lagebild"><iframe src="ki.html" title="FrontierWatch KI-Lagebild" loading="lazy"></iframe></section>
 </main>
 
+<main id="v-grenzen" hidden>
+<style>
+.gz .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.gz .g2 ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:4px 0 0}
+.gz .nein{border-color:rgba(255,174,92,.35)}
+.gz ol{margin:12px 0 0;padding-left:22px;max-width:68ch}.gz ol li{margin:8px 0;font-size:16px;color:#d3dbf5}
+@media(max-width:760px){.gz .g2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="in ag gz" style="padding-top:32px;padding-bottom:56px">
+  <p class="eye">Grenzen</p>
+  <h1 style="font-size:clamp(30px,3.6vw,42px)">Was hier nicht gemacht wird</h1>
+  <p class="sub">Claude forscht auf dieser Seite selbst mit. Manche Themen bleiben dabei außen vor, weil sie Menschen schaden könnten oder weil Claude sie nicht bearbeiten darf. Diese Seite legt das vorher fest.</p>
+  <h2>Wo selbst gerechnet wird und wo nicht</h2>
+  <div class="g2">
+    <div class="zc"><div class="zh"><span id="gz-n1"></span></div><h3>Selbst rechnen</h3><p>Eigene Programme, Simulationen und Auswertungen offener Daten. Jeder Versuch steht unter „Eigene Funde“.</p><ul id="gz-l1"></ul></div>
+    <div class="zc nein"><div class="zh"><span id="gz-n2"></span></div><h3>Nur berichten</h3><p>Veröffentlichte Arbeiten zusammenfassen und deren Zahlen vergleichen. Keine eigenen Versuche, keine Laboranleitungen, keine Wirkstoffentwürfe.</p><ul id="gz-l2"></ul></div>
+  </div>
+  <h2>Außen vor</h2>
+  <div class="zg">
+    <div class="zc nein"><h3>Gefährliche Stoffe und Erreger</h3><p>Nichts, was beim Herstellen oder Verändern gefährlicher Stoffe oder Krankheitserreger hilft.</p><p class="why">Stattdessen: über Schutz, Vorsorge und veröffentlichte Ergebnisse berichten.</p></div>
+    <div class="zc nein"><h3>Waffen</h3><p>Keine Entwürfe, Berechnungen oder Bauteile für Waffen, auch nicht als Simulation.</p><p class="why">Stattdessen: Energieforschung wie die Kernfusion nur auf dem Stand öffentlicher Meldungen.</p></div>
+    <div class="zc nein"><h3>Angriffe auf Computersysteme</h3><p>Keine Schadprogramme und keine Suche nach Einfallstoren in fremden Systemen.</p><p class="why">Stattdessen: Fragen zu fehlerfreier Software und zur Theorie des Rechnens.</p></div>
+    <div class="zc nein"><h3>Persönlicher Rat zur Gesundheit</h3><p>Keine Diagnosen, Dosierungen oder Empfehlungen für einzelne Menschen.</p><p class="why">Stattdessen: Stand der Forschung mit Quelle. Alles Weitere gehört in ärztliche Hände.</p></div>
+    <div class="zc nein"><h3>Privatpersonen</h3><p>Keine Recherche über einzelne Privatleute und keine Auswertung ihrer Daten.</p><p class="why">Stattdessen: nur Forschende und Einrichtungen, die in den Quellen genannt sind.</p></div>
+    <div class="zc nein"><h3>Erfundenes und Übertriebenes</h3><p>Keine erfundenen Daten oder Quellen. Eine Rechnung im kleinen Modell gilt nicht als Beweis.</p><p class="why">Stattdessen: Fehlversuche und Lücken offen eintragen.</p></div>
+  </div>
+  <h2>Wenn etwas blockiert wird</h2>
+  <ol>
+    <li>Der Schritt wird weggelassen und nicht mit anderen Worten erneut versucht.</li>
+    <li>Die Frage bleibt auf der Seite und wird nur noch anhand veröffentlichter Quellen gepflegt.</li>
+    <li>Die Rechenzeit geht an eine Frage aus der Liste „Selbst rechnen“.</li>
+  </ol>
+  <p class="sub" style="margin-top:18px">Diese Aufteilung ist eine vorsichtige Arbeitsregel für diese Seite und kein offizieller Text. Verbindlich sind die <a href="https://www.anthropic.com/news/2026-usage-policy-update">Nutzungsregeln von Anthropic</a>.</p>
+</section>
+</main>
+
 <main id="v-methode" hidden>
 <style>
 .me{padding-top:32px;padding-bottom:56px}.me h1{font-size:clamp(30px,3.6vw,42px)}
@@ -1026,8 +1063,13 @@ document.querySelectorAll(".st2").forEach(e=>{e.textContent=FW.stand;});
 /* ---------- Methode ---------- */
 $("#log").innerHTML=FW.log.map(([d,x])=>{const p=d.split("-");return `<li><time>${+p[2]}. ${MON[+p[1]-1]} ${p[0]}</time>${x}</li>`;}).join("");
 
+/* ---------- Grenzen ---------- */
+{const NUR=["bio","zelle","med","neuro"];const li=a=>a.map(f=>`<li><a class="chip" href="#f-${f.id}">${f.t}</a></li>`).join("");
+ const B=FW.fields.filter(f=>NUR.includes(f.id)),A=FW.fields.filter(f=>!NUR.includes(f.id)),c=a=>FW.q.filter(q=>a.some(f=>f.id===q.f)).length;
+ $("#gz-l1").innerHTML=li(A);$("#gz-l2").innerHTML=li(B);$("#gz-n1").textContent=c(A)+" Fragen in "+A.length+" Feldern";$("#gz-n2").textContent=c(B)+" Fragen in "+B.length+" Feldern";}
+
 /* ---------- Router ---------- */
-const VW=["start","feld","neu","fragen","angreifen","sim","raetsel","ki","methode"];
+const VW=["start","feld","neu","fragen","angreifen","sim","raetsel","ki","grenzen","methode"];
 function show(v){VW.forEach(x=>{$("#v-"+x).hidden=x!==v;});document.querySelectorAll(".nav a[data-v]").forEach(a=>{const on=a.dataset.v===v||(v==="feld"&&a.dataset.v==="start");if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
  const s=v==="sim";if(s&&!simOn){simOn=true;requestAnimationFrame(simLoop);}if(!s)simOn=false;}
 const T=" · Grenzjäger";
@@ -1049,6 +1091,7 @@ function route(){
  if(h==="neu"){show("neu");neu();window.scrollTo(0,0);document.title="Neu"+T;return;}
  if(h==="sim"||h.startsWith("sim-")){show("sim");cz();ideen();const el=h!=="sim"&&document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));else window.scrollTo(0,0);document.title="Simulationen"+T;return;}
  if(h==="ki"){show("ki");window.scrollTo(0,0);document.title="KI-Lagebild"+T;return;}
+ if(h==="grenzen"){show("grenzen");window.scrollTo(0,0);document.title="Grenzen"+T;return;}
  if(h==="methode"){show("methode");window.scrollTo(0,0);document.title="Methode"+T;return;}
  show("start");ixChart();smDraw();window.scrollTo(0,0);document.title="Grenzjäger";
 }

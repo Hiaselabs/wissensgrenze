@@ -15,6 +15,8 @@ Jede Frage hat:
 
 Die Ansicht **Angreifen** sortiert die Fragen danach, ob die nächste Hürde Rechenarbeit oder ein Experiment ist, nennt die Einrichtungen aus den Quellen und schätzt, was ein Rechenangriff heute, vor einem Jahr und in einem Jahr kostet (Preisverfall nach Epoch AI, rund Faktor 13 pro Jahr). Der Untertab **Zukunftstechnologien** zeigt an vier Beispielen, wie Schlüsseltechniken bisher entstanden sind (GPS, CMOS-Sensor, Akkuwerkzeug, Kunstdünger), sammelt Techniken, die den Weg von GPS vor sich haben könnten, und **Blindspots**: Dinge, die uns fehlen, ohne dass wir es merken. Unter **Eigene Funde** trägt die tägliche Aktualisierung ein, was sie bei angreifbaren Fragen selbst herausgefunden hat.
 
+Der Tab **Grenzen** legt fest, woran hier nicht gearbeitet wird und in welchen Feldern Claude selbst rechnet (Mathematik, Physik, Kosmos, Erde und weitere) oder nur berichtet (Biologie, Zelle, Medizin, Gehirn).
+
 Dazu kommen ein **Neu-Tab** mit allem aus dem letzten Update (gekennzeichnet als *Fachjournal*, *Vorab* oder *Meldung*), drei spielbare **Simulationen** (Turing-Muster, Tröpfchenbildung wie in Zellen, Collatz-Folgen) und der eingebundene **Rätsel-Atlas** mit ungelösten Fällen aus Archäologie und Geologie.
 
 ## Stand
@@ -29,7 +31,7 @@ Die Seite ist reines HTML ohne Build-Schritt. `index.html` im Browser öffnen od
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Die komplette Seite: Überblick, Felder, Neu, Alle Fragen, Simulationen, Rätsel-Atlas, Methode |
+| `index.html` | Die komplette Seite: Überblick, Felder, Neu, Alle Fragen, Simulationen, Rätsel-Atlas, Grenzen, Methode |
 | `ki.html` | FrontierWatch, das KI-Lagebild: Modelle, Score, Preise, Offline-Modelle. Erscheint auf der Seite unter „KI-Lagebild“ |
 | `data/fragen.js` | Alle Fragen, eine pro Zeile. Der Kopfkommentar erklärt jedes Feld |
 | `data/raetsel.js` | Die Fälle des Rätsel-Atlas |
