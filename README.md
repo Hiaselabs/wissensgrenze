@@ -8,6 +8,7 @@ Jede Frage hat:
 
 - einen **Verständnis-Score** von 0 bis 100 und eine **Prognose für 2035**
 - einen **Verlauf seit 1900** als Liniengrafik
+- den **Vergleich der letzten Jahre** (2024, 2025, 2026), auch je Feld und als Rangliste der größten Sprünge pro Jahr
 - einen **KI-Hebel**: Wie stark kann KI die Lösung beschleunigen?
 - Theorien mit Einschätzung, Schritte zur Lösung, neueste Forschung und Quellen
 - eine **Simulationsidee**, was man bauen könnte, um die Frage besser zu verstehen

@@ -148,6 +148,30 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
 @media(max-width:1100px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.jv-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.jr{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.jr:hover{background:rgba(111,148,255,.07)}.jr>b{font-size:15px;line-height:1.25}
+.jb{display:grid;grid-template-columns:2.6em minmax(0,1fr) 2em 2.6em;gap:3px 10px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.jb .y{color:var(--mute)}.jb .v{text-align:right;font-weight:600}.jb .g{text-align:right;color:var(--mute)}.jb .g.up{color:var(--grn);font-weight:600}
+.jb .bar{height:7px}.jb .bar i{background:var(--jc)}
+.jtot{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin:0 0 8px}
+.jtot>div{background:var(--b1);border:1px solid #1c2650;border-radius:12px;padding:10px 12px}
+.jtot span{display:block;font-size:13px;color:var(--mute)}.jtot b{font:600 26px/1.15 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.jtot small{font-size:13px;font-weight:600;color:var(--mute);margin-left:6px}.jtot small.up{color:var(--grn)}
+.jsp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+@media(max-width:760px){.jv-g,.jsp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="in sec" id="jahre">
+  <h2>Die letzten Jahre im Vergleich</h2>
+  <p class="sub" id="jv-sub"></p>
+  <div class="tlc"><div class="card">
+    <div class="ch-h"><h2 style="font-size:19px">Jahr für Jahr</h2><p>Stand jeweils am Jahresende, letztes Jahr: heute</p></div>
+    <div class="jtot" id="jv-tot"></div>
+    <div class="jv-g" id="jv-f"></div>
+  </div></div>
+  <div class="jsp" id="jv-sp"></div>
+</section>
 <section class="in sec">
   <h2>So hat sich unser Verständnis entwickelt</h2>
   <p class="sub">Gemessen an den heutigen Fragen: Wie viel davon war 1900, 1950, 2000 oder 2020 schon verstanden? Eine Frage, die damals noch niemand stellte, zählt mit 0. Gestrichelt: Prognose bis 2035.</p>
@@ -302,7 +326,7 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
   <div class="ctl">
     <div class="r"><input id="fq-s" type="search" placeholder="Suchen, z. B. Zelle, Primzahl, Narkose" aria-label="Fragen durchsuchen">
       <select id="fq-f" class="sel" aria-label="Feld"></select>
-      <select id="fq-o" class="sel" aria-label="Sortierung"><option value="u">Sortieren: Verständnis</option><option value="d">Sortieren: Fortschritt seit 2020</option><option value="ai">Sortieren: KI-Hebel</option><option value="j">Sortieren: Sprung bis 2035</option><option value="n">Sortieren: Neueste Meldung</option><option value="t">Sortieren: A–Z</option></select></div>
+      <select id="fq-o" class="sel" aria-label="Sortierung"><option value="u">Sortieren: Verständnis</option><option value="d">Sortieren: Fortschritt seit 2020</option><option value="y1">Sortieren: Fortschritt im letzten Jahr</option><option value="y0">Sortieren: Fortschritt im Vorjahr</option><option value="ai">Sortieren: KI-Hebel</option><option value="j">Sortieren: Sprung bis 2035</option><option value="n">Sortieren: Neueste Meldung</option><option value="t">Sortieren: A–Z</option></select></div>
     <div class="r scroll" id="fq-st"></div>
   </div>
   <p id="fq-n"></p>
@@ -562,7 +586,7 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
       <section><h2>Die Zahlen je Frage</h2>
         <div class="dl3">
           <div><h3>Verständnis heute</h3><p>Wie vollständig die Frage heute beantwortet ist, von 0 bis 100.</p></div>
-          <div><h3>Verlauf seit 1900</h3><p>Rückblickende Schätzung für 1900, 1950, 1980, 2000, 2010, 2020 und 2024, abgeleitet aus den Meilensteinen. Gab es die Frage damals noch nicht, fehlt der Punkt in ihrer Grafik und zählt im Gesamtindex mit 0.</p></div>
+          <div><h3>Verlauf seit 1900</h3><p>Rückblickende Schätzung für 1900, 1950, 1980, 2000, 2010, 2020, 2024 und 2025, abgeleitet aus den Meilensteinen. Die Jahre ab 2024 gelten jeweils zum Jahresende. Wo für 2025 kein datierter Fund vorliegt, ist der Wert zwischen 2024 und heute gemittelt. Gab es die Frage damals noch nicht, fehlt der Punkt in ihrer Grafik und zählt im Gesamtindex mit 0.</p></div>
           <div><h3>Prognose 2035</h3><p>Wo wir realistisch in zehn Jahren stehen könnten, wenn laufende Experimente und KI-Werkzeuge liefern, was sie versprechen.</p></div>
           <div><h3>KI-Hebel</h3><p>Wie stark KI die Lösung beschleunigen kann: hoch, wo Ergebnisse maschinell prüfbar sind oder riesige Datenmengen vorliegen, niedrig, wo es an Experimenten oder Begriffen hängt.</p></div>
         </div>
@@ -607,7 +631,7 @@ button,select,input{font:inherit;color:inherit}:focus-visible{outline:2px solid 
 const FW=window.FW||{fields:[],q:[],log:[],stand:""};
 const R=window.RAETSEL||[];
 const V=FW.version||1;
-const YRS=FW.yrs||[1900,1950,1980,2000,2010,2020,2024];
+const YRS=FW.yrs||[1900,1950,1980,2000,2010,2020,2024,2025];
 const NOW=FW.now||2026,FUT=2035;
 const $=s=>document.querySelector(s);
 const MON=["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sept.","Okt.","Nov.","Dez."];
@@ -627,6 +651,15 @@ const FI={};FW.fields.forEach(f=>FI[f.id]=f);
 const QS=FW.q;
 const byF=id=>QS.filter(q=>q.f===id);
 const hv=(q,i)=>q.h&&q.h[i]!=null?q.h[i]:0;
+/* Letzte Jahre: alle Stände ab 2024 plus heute, höchstens die letzten vier */
+const RY=[...YRS.map((y,i)=>[y,i]).filter(x=>x[0]>=2024),[NOW,-1]].slice(-4);
+const JCOL=["#4a5c9c","#6f94ff","#78d5ff"];
+const rcol=i=>JCOL[Math.max(0,JCOL.length-RY.length+i)];
+const rval=(o,k)=>{const i=RY[k][1];return i<0?o.u:o.h[i];};
+const rd=(o,k)=>{const a=k>0?rval(o,k-1):null,b=rval(o,k);return k>0&&b!=null?r0(b)-r0(a||0):null;};
+const dT=d=>d==null?"":d===0?"±0":sg(d);
+const jBars=o=>`<div class="jb">${RY.map((y,k)=>{const v=rval(o,k),d=rd(o,k);return `<span class="y">${y[0]}</span><div class="bar"><i style="width:${Math.max(v||0,1)}%;--jc:${rcol(k)}"></i></div><span class="v">${v==null?"–":r0(v)}</span><span class="g${d>0?" up":""}">${dT(d)}</span>`;}).join("")}</div>`;
+const jTiles=o=>`<div class="jtot">${RY.map((y,k)=>{const v=rval(o,k),d=rd(o,k);return `<div><span>${y[0]}</span><b>${v==null?"–":r0(v)}</b>${d==null?"":`<small class="${d>0?"up":""}">${dT(d)}</small>`}</div>`;}).join("")}</div>`;
 const I2000=YRS.indexOf(2000),I2020=YRS.indexOf(2020);
 const gain=(q,i)=>q.u-hv(q,i);
 const fs=FW.fields.map(f=>{const L=byF(f.id);return {...f,n:L.length,u:avg(L.map(q=>q.u)),z:avg(L.map(q=>q.z)),ai:avg(L.map(q=>q.ai)),h:YRS.map((y,i)=>avg(L.map(q=>hv(q,i))))};});
@@ -695,19 +728,29 @@ $("#facts").innerHTML=[
  [claims.length,"Lösungen 2026 beansprucht","maschinell geprüft, Begutachtung läuft"]
 ].map(([b,s,m])=>`<div><b>${b}</b><span>${s}<small>${m}</small></span></div>`).join("");
 let CY=ls.cy!==undefined?ls.cy:"2020";
-const CYS=["2000","2010","2020","2024"];
+const CYS=YRS.filter(y=>y>=2000).map(String).reverse();
+if(CY&&!CYS.includes(CY))CY="2020";
 function fchart(){
  $("#cmp").innerHTML=`<span>Vergleich mit</span>`+CYS.map(y=>`<button class="chip" type="button" data-y="${y}" aria-pressed="${CY===y}">${y}</button>`).join("")+`<button class="chip" type="button" data-y="" aria-pressed="${CY===""}">aus</button>`;
  const ci=CY?YRS.indexOf(+CY):-1;
  $("#fchart").innerHTML=[...fs].sort((a,b)=>b.u-a.u).map(f=>{const pv=ci>=0?f.h[ci]:null;return `<a class="fr" href="#f-${f.id}"><span class="fn">${f.t}<small><span class="hn">${f.n} Fragen · </span>${pv!=null?`<span class="dl">${sg(f.u-pv)}</span> seit ${CY}`:stage(f.u)}</small></span>${bar(f.u,f.z,"",pv!=null?`<i class="c" style="left:calc(${pv}% - 1.5px)"></i>`:"")}<b>${r0(f.u)}</b></a>`;}).join("");
- $("#fleg").innerHTML=`<span><i style="background:var(--cob)"></i>heute</span><span><i style="background:rgba(120,213,255,.3);box-shadow:inset -2px 0 0 var(--ice)"></i>Prognose 2035</span>${ci>=0?`<span><i style="width:3px;background:var(--ink)"></i>Stand ${CY}</span>`:""}`;
+ $("#fleg").innerHTML=`<span><i style="background:var(--cob)"></i>heute, ${NOW}</span><span><i style="background:rgba(120,213,255,.3);box-shadow:inset -2px 0 0 var(--ice)"></i>Prognose 2035</span>${ci>=0?`<span><i style="width:3px;background:var(--ink)"></i>Stand ${CY}</span>`:""}`;
 }
 $("#cmp").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;CY=b.dataset.y;ls.cy=CY;save();fchart();});
 fchart();
+/* Letzte Jahre im Vergleich */
+{
+ const all={u:IDX,h:IH},K=RY.length-1;
+ $("#jv-sub").textContent=`Der Gesamtindex: `+RY.map((y,k)=>`${y[0]} bei ${r0(rval(all,k))}`).join(", ")+`. Darunter jedes Feld und die Fragen, die im jeweiligen Jahr am meisten zugelegt haben.`;
+ $("#jv-tot").innerHTML=jTiles(all).replace(/^<div class="jtot">|<\/div>$/g,"");
+ $("#jv-f").innerHTML=[...fs].sort((a,b)=>(b.u-rval(b,0))-(a.u-rval(a,0))).map(f=>`<a class="jr" href="#f-${f.id}"><b>${f.t}</b>${jBars(f)}</a>`).join("");
+ $("#jv-sp").innerHTML=RY.slice(1).map((y,j)=>{const k=j+1,L=QS.filter(q=>rd(q,k)>0).sort((a,b)=>rd(b,k)-rd(a,k)||rval(b,k)-rval(a,k)).slice(0,8);
+  return `<div class="rk"><h3>Größte Sprünge ${y[0]}</h3><p>Punkte gegenüber ${RY[k-1][0]}, Strich: Stand ${RY[k-1][0]}</p><ol>${L.map(q=>`<li><a href="#q-${q.id}"><span>${q.t}<small>${FI[q.f].t} · ${rval(q,k-1)==null?"neu":r0(rval(q,k-1))} → ${r0(rval(q,k))}</small></span><b>${sg(rd(q,k))}</b>${bar(rval(q,k),null,"",`<i class="c" style="left:calc(${rval(q,k-1)||0}% - 1.5px)"></i>`)}</a></li>`).join("")}</ol></div>`;}).join("");
+}
 let RG=ls.rg||"1900";
 function ixChart(){
- $("#rng").innerHTML=[["1900","Seit 1900"],["2000","Seit 2000"]].map(([k,v])=>`<button class="chip" type="button" data-r="${k}" aria-pressed="${RG===k}">${v}</button>`).join("");
- const x0=+RG,ticks=x0===1900?[1900,1950,1980,2000,2020,2035]:[2000,2010,2020,2024,2035];
+ $("#rng").innerHTML=[["1900","Seit 1900"],["2000","Seit 2000"],["2020","Seit 2020"]].map(([k,v])=>`<button class="chip" type="button" data-r="${k}" aria-pressed="${RG===k}">${v}</button>`).join("");
+ const x0=+RG,ticks=x0===1900?[1900,1950,1980,2000,2020,2035]:x0===2000?[2000,2010,2020,NOW,2035]:[2020,...RY.map(y=>y[0]),2030,2035];
  lc($("#ix-c"),{pts:series(IH,IDX),fc:[[NOW,IDX],[FUT,IDX35]],x0,x1:FUT,ticks,aria:"Gesamtindex von 1900 bis 2035",tip:tipQ});
 }
 $("#rng").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;RG=b.dataset.r;ls.rg=RG;save();ixChart();});
@@ -738,7 +781,7 @@ const qHTML=q=>{
  return `<details class="q" id="q-${q.id}"><summary><div><h3>${isNewQ(q)?NB+" ":""}${q.t}</h3><div class="qm">${sb(q.s)}${g!=null&&g>0?`<span><span class="dl">${sg(g)}</span> seit 2020</span>`:""}<span>Meilensteine ${d}/${n}</span><span>KI-Hebel ${q.ai}</span>${q.n.some(isN)?`<span style="color:var(--hot)">neue Meldung</span>`:q.n.length?`<span>zuletzt ${fd(lastN(q))}</span>`:""}</div></div><div class="qr"><b>${q.u}</b>${bar(q.u,q.z)}</div></summary>
  <div class="qb"><p class="qk">${q.k}</p>
  <div class="mtr"><div><span>Verständnis heute</span><b>${q.u}</b>${bar(q.u)}</div><div><span>Prognose 2035</span><b>${q.z}</b>${bar(q.u,q.z)}</div><div><span>KI-Hebel</span><b>${q.ai}</b>${bar(q.ai,null,"ai")}</div></div>
- <div class="qv"><div class="ch-h"><h4>Verlauf</h4><p>${[firstY(q)>1900?`offene Frage ab etwa ${firstY(q)}`:"",q.h[I2000]!=null?`seit 2000 ${sg(gain(q,I2000))}`:"",g!=null?`seit 2020 ${sg(g)}`:""].filter(Boolean).join(" · ")}</p></div><div class="lc" data-qc="${q.id}"></div></div>
+ <div class="qv"><div class="ch-h"><h4>Verlauf</h4><p>${[firstY(q)>1900?`offene Frage ab etwa ${firstY(q)}`:"",q.h[I2000]!=null?`seit 2000 ${sg(gain(q,I2000))}`:"",g!=null?`seit 2020 ${sg(g)}`:""].filter(Boolean).join(" · ")}</p></div><div class="lc" data-qc="${q.id}"></div><h4 style="margin:14px 0 8px">Die letzten Jahre</h4>${jTiles(q)}</div>
  <div class="qg"><div>
   ${q.th.length?`<section><h4>Die Theorien und wie gut sie belegt sind</h4><div class="th">${q.th.map(([t,v,x])=>`<div><div class="tn">${t}<span>${v==null?"keine Wertung":v>=70?"stark":v>=45?"mittel":v>=20?"schwach":"kaum"}</span></div>${v==null?"":`<div class="bar"><i class="u" style="width:${Math.max(v,2)}%"></i></div>`}<p>${x}</p></div>`).join("")}</div></section>`:""}
   <section><h4>Schritte zur Lösung</h4><div class="sp"><span>${d} von ${n} erledigt</span><div class="bar"><i class="u" style="width:${n?d/n*100:0}%"></i></div></div><ol class="steps">${q.st.map(([t,s])=>`<li class="d${s}"><i></i><span>${t}</span><em>${s===2?"erledigt":s===1?"läuft":"offen"}</em></li>`).join("")}</ol></section>
@@ -767,7 +810,7 @@ function feld(id,openQ){
  <div class="fg"><div><p class="eye">Feld · ${f.n} Fragen${nq?` · ${nq} neu`:""}</p><h1>${f.t}</h1><p class="d">${f.d}</p></div>
  <div class="tile"><div class="tt"><div><span class="mute" style="font-size:13px">Verständnis im Schnitt</span><div class="big">${r0(f.u)}</div></div><div class="stg">${stage(f.u)}<small>seit 2000 ${sg(f.u-f.h[I2000])}</small></div></div>
  <div class="mt"><div><span>Heute</span>${bar(f.u)}<b>${r0(f.u)}</b></div><div><span>Prognose 2035</span>${bar(f.u,f.z)}<b>${r0(f.z)}</b></div><div><span>KI-Hebel</span>${bar(f.ai,null,"ai")}<b>${r0(f.ai)}</b></div></div></div></div>
- <div class="card fv"><div class="ch-h"><h2 style="font-size:19px">Verlauf des Feldes</h2><p>Schnitt der ${f.n} Fragen · gestrichelt: Prognose</p></div><div class="lc" id="fv-c"></div></div></section>
+ <div class="card fv"><div class="ch-h"><h2 style="font-size:19px">Verlauf des Feldes</h2><p>Schnitt der ${f.n} Fragen · gestrichelt: Prognose</p></div><div class="lc" id="fv-c"></div><h3 style="font-size:15px;margin:16px 0 8px">Die letzten Jahre</h3>${jTiles(f)}</div></section>
  <section class="in qs">${L.map(qHTML).join("")}</section>
  <div class="in"><nav class="pn"><a href="#f-${pv.id}">← ${pv.t}</a><a href="#f-${nx.id}">${nx.t} →</a></nav></div>`;
  lc($("#fv-c"),{pts:series(f.h,f.u),fc:[[NOW,f.u],[FUT,f.z]],x0:1900,x1:FUT,ticks:[1900,1950,1980,2000,2020,2035],aria:"Verlauf "+f.t,tip:tipQ});
@@ -797,15 +840,16 @@ try{Object.assign(FQ,JSON.parse(localStorage.getItem("fw-wg")||"{}"));FQ.s="";}c
 const saveFQ=()=>{try{localStorage.setItem("fw-wg",JSON.stringify({f:FQ.f,o:FQ.o,st:FQ.st}));}catch(e){}};
 $("#fq-f").innerHTML=`<option value="alle">Alle Felder</option>`+FW.fields.map(f=>`<option value="${f.id}">${f.t}</option>`).join("");
 if(!FI[FQ.f])FQ.f="alle";
+[["y1",RY.length-1],["y0",RY.length-2]].forEach(([v,k])=>{const e=$(`#fq-o option[value=${v}]`);if(k>0)e.textContent="Sortieren: Fortschritt "+RY[k][0];else e.remove();});
 $("#fq-f").value=FQ.f;$("#fq-o").value=FQ.o;if(!$("#fq-o").value){FQ.o="u";$("#fq-o").value="u";}
 function stChips(){$("#fq-st").innerHTML=[["alle","Jeder Status"],["neu","Neu"],...Object.entries(ST)].map(([k,v])=>`<button class="chip" type="button" data-s="${k}" aria-pressed="${FQ.st===k}">${v}</button>`).join("");}
 function list(){
  const s=FQ.s.trim().toLowerCase();
  let L=QS.filter(q=>(FQ.f==="alle"||q.f===FQ.f)&&(FQ.st==="alle"||(FQ.st==="neu"?isNewQ(q):q.s===FQ.st))&&(!s||(q.t+" "+q.k+" "+FI[q.f].t).toLowerCase().includes(s)));
  const o=FQ.o;
- L.sort((a,b)=>o==="ai"?b.ai-a.ai:o==="d"?gain(b,I2020)-gain(a,I2020):o==="j"?(b.z-b.u)-(a.z-a.u):o==="n"?(lastN(b)>lastN(a)?1:lastN(b)<lastN(a)?-1:0):o==="t"?a.t.localeCompare(b.t,"de"):b.u-a.u);
+ L.sort((a,b)=>o==="ai"?b.ai-a.ai:o==="d"?gain(b,I2020)-gain(a,I2020):o==="y1"||o==="y0"?rd(b,RY.length-(o==="y1"?1:2))-rd(a,RY.length-(o==="y1"?1:2))||b.u-a.u:o==="j"?(b.z-b.u)-(a.z-a.u):o==="n"?(lastN(b)>lastN(a)?1:lastN(b)<lastN(a)?-1:0):o==="t"?a.t.localeCompare(b.t,"de"):b.u-a.u);
  $("#fq-n").textContent=L.length===1?"1 Frage":L.length+" Fragen";
- $("#fq-l").innerHTML=L.length?L.map(q=>{const g=q.h[I2020]!=null?gain(q,I2020):null;return `<a class="qi" href="#q-${q.id}"><div><div class="t">${isNewQ(q)?NB+" ":""}${q.t}</div><div class="m"><span>${FI[q.f].t}</span>${sb(q.s)}${g?`<span><span class="dl">${sg(g)}</span> seit 2020</span>`:""}<span>${done(q)}/${q.st.length} Meilensteine</span></div></div>${bar(q.u,q.z)}<b>${q.u}</b><span class="k">${q.ai}<small>KI</small></span></a>`;}).join(""):`<p class="mute" style="padding:24px 0">Nichts gefunden. Anderen Begriff probieren oder Filter zurücksetzen.</p>`;
+ $("#fq-l").innerHTML=L.length?L.map(q=>{const yk=FQ.o==="y1"?RY.length-1:FQ.o==="y0"?RY.length-2:0,g=yk?rd(q,yk):q.h[I2020]!=null?gain(q,I2020):null;return `<a class="qi" href="#q-${q.id}"><div><div class="t">${isNewQ(q)?NB+" ":""}${q.t}</div><div class="m"><span>${FI[q.f].t}</span>${sb(q.s)}${g?`<span><span class="dl">${sg(g)}</span> ${yk?"im Jahr "+RY[yk][0]:"seit 2020"}</span>`:""}<span>${done(q)}/${q.st.length} Meilensteine</span></div></div>${bar(q.u,q.z)}<b>${q.u}</b><span class="k">${q.ai}<small>KI</small></span></a>`;}).join(""):`<p class="mute" style="padding:24px 0">Nichts gefunden. Anderen Begriff probieren oder Filter zurücksetzen.</p>`;
 }
 $("#fq-s").addEventListener("input",e=>{FQ.s=e.target.value;list();});
 $("#fq-f").addEventListener("change",e=>{FQ.f=e.target.value;saveFQ();list();});
