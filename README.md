@@ -8,7 +8,7 @@ Jede Frage hat:
 
 - einen **Verständnis-Score** von 0 bis 100 und eine **Prognose für 2035**
 - einen **Verlauf seit 1900** als Liniengrafik
-- den **Vergleich der letzten Jahre** (2024, 2025, 2026), auch je Feld und als Rangliste der größten Sprünge pro Jahr
+- den **Vergleich der letzten Jahre** (2024 bis 2027), auch je Feld und als Rangliste der größten Sprünge pro Jahr
 - einen **KI-Hebel**: Wie stark kann KI die Lösung beschleunigen?
 - Theorien mit Einschätzung, Schritte zur Lösung, neueste Forschung und Quellen
 - eine **Simulationsidee**, was man bauen könnte, um die Frage besser zu verstehen
@@ -21,7 +21,7 @@ Dazu kommen ein **Neu-Tab** mit allem aus dem letzten Update (gekennzeichnet als
 
 ## Stand
 
-Version 16 vom 31. Dezember 2026: 172 Fragen in 12 Feldern, Gesamtindex 40 von 100. KI-Lagebild (FrontierWatch): Stand 28. Dezember 2026 mit Claude Opus 5.6.
+Version 17 vom 1. Januar 2027: 178 Fragen in 12 Feldern, Gesamtindex 40 von 100. KI-Lagebild (FrontierWatch): Stand 28. Dezember 2026 mit Claude Opus 5.6.
 
 ## Ansehen
 
