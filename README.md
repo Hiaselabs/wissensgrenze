@@ -21,7 +21,7 @@ Dazu kommen ein **Neu-Tab** mit allem aus dem letzten Update (gekennzeichnet als
 
 ## Stand
 
-Version 17 vom 1. Januar 2027: 178 Fragen in 12 Feldern, Gesamtindex 40 von 100. KI-Lagebild (FrontierWatch): Stand 28. Dezember 2026 mit Claude Opus 5.6.
+Version 18 vom 2. Januar 2027: 184 Fragen in 12 Feldern, Gesamtindex 40 von 100. KI-Lagebild (FrontierWatch): Stand 28. Dezember 2026 mit Claude Opus 5.6.
 
 ## Ansehen
 
